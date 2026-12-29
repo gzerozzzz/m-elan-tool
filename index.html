@@ -3108,7 +3108,7 @@
     }
 
     // ==================== DATA ====================
-    const STORAGE_KEY = 'elansia_mobile_guild_tool_v5';
+    const STORAGE_KEY = 'elansia_mobile_guild_tool_v6';
 
     // Exact 3x5 Mobile Elancia Equipment Slots (gridRow / gridColumn spans on 10-row grid)
     const EQUIP_SLOTS = [
@@ -4800,26 +4800,10 @@
       };
     }
 
-    // Default: Starter basic items equipped (롱소드, 우든 실드, 허름한 세트, 견습복)
+    // Default: All 12 slots empty (completely unequipped, no weapon)
     function makeDefaultEquip() {
       const obj = {};
       for (const s of EQUIP_SLOTS) obj[s.key] = makeEmptySlotItem(s);
-      const wear = (slotKey, id, lv = 0) => {
-        const it = REAL_ITEMS.find(x => x.id === id);
-        if (!it) return;
-        obj[slotKey] = {
-          ...JSON.parse(JSON.stringify(it)),
-          curLv: lv, normScroll: 0, blessScroll: 0,
-          locked: false, customImg: '', destroyed: false, isEmpty: false
-        };
-      };
-      wear('weapon', 'base-sword', 0);
-      wear('shield', 'wooden-shield', 0);
-      wear('helmet', 'shabby-turban', 0);
-      wear('top',    'shabby-tunic', 0);
-      wear('bottom', 'shabby-shorts', 0);
-      wear('shoes',  'shabby-shoes', 0);
-      wear('armor',  'apprentice-sword', 0);
       return obj;
     }
 
