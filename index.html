@@ -1693,64 +1693,74 @@
       }
     }
 
-    /* Log Mini Window docked inside Left Equipment Window */
-    .equip-win {
+    /* Left Column: Equipment Window + Separated Log Mini Window */
+    .enhancer-left-col {
       display: flex;
       flex-direction: column;
+      gap: 10px;
+      min-width: 0;
     }
-    .equip-win .log-mini-win {
-      border: 0;
-      border-top: 1.5px solid #25334F;
-      border-radius: 0;
-      box-shadow: none;
-      background: #0D1322;
-      color: #E2E8F0;
+    .enhancer-left-col .equip-win {
+      display: flex;
+      flex-direction: column;
+      flex: 0 0 auto;
+    }
+    .enhancer-left-col .log-mini-win {
+      border: 1.5px solid var(--inkOutline);
+      border-radius: 11px;
+      box-shadow: var(--shadowCard);
+      background: var(--paperWhite);
+      color: var(--inkPrimary);
       display: flex;
       flex-direction: column;
       flex: 1 1 auto;
       min-height: 112px;
+      overflow: hidden;
     }
-    .equip-win .log-mini-win .win-header {
-      background: #161F36;
-      border-bottom: 1px solid #25334F;
-      color: #E2E8F0;
-      padding: 5px 8px;
+    .enhancer-left-col .log-mini-win .win-header {
+      background: linear-gradient(90deg, #FEF2F7 0%, #FFF7FA 100%);
+      border-bottom: 1.5px solid var(--borderSoft);
+      color: var(--inkPrimary);
+      padding: 5px 9px;
       min-height: 30px;
     }
-    .equip-win .log-mini-win .win-header .btn {
-      background: #1E2C4A;
-      color: #E2E8F0;
-      border-color: #3B4F78;
+    .enhancer-left-col .log-mini-win .win-header .btn {
+      background: var(--paperWhite);
+      color: var(--inkPrimary);
+      border-color: var(--inkOutline);
       box-shadow: none;
     }
-    .equip-win .log-mini-win .win-header .btn:hover {
-      background: #2A3C61;
+    .enhancer-left-col .log-mini-win .win-header .btn:hover {
+      background: #F1F5F9;
     }
-    .equip-win .log-mini-win .log-box {
-      background: #0A101E;
-      color: #CBD5E1;
+    .enhancer-left-col .log-mini-win .log-box {
+      background: #FFFFFF;
+      color: var(--inkPrimary);
       height: auto;
       min-height: 82px;
       max-height: 220px;
       flex: 1 1 auto;
       overflow-y: auto;
-      padding: 7px 9px;
+      padding: 8px 10px;
       font-size: 11px;
       line-height: 1.45;
       border: 0;
     }
-    .equip-win .log-mini-win.collapsed {
+    .enhancer-left-col .log-mini-win.collapsed {
       flex: 0 0 auto;
       min-height: 0;
     }
-    .equip-win .log-mini-win.collapsed .log-box {
+    .enhancer-left-col .log-mini-win.collapsed .log-box {
       display: none;
     }
     @media (max-width: 860px) {
-      .equip-win .log-mini-win {
+      .enhancer-left-col .log-mini-win {
+        max-width: 360px;
+        width: 100%;
+        margin: 0 auto;
         min-height: 0;
       }
-      .equip-win .log-mini-win .log-box {
+      .enhancer-left-col .log-mini-win .log-box {
         max-height: 120px;
       }
     }
@@ -1828,7 +1838,8 @@
           <!-- TOP SPLIT: Character Equipment Window (Left) + Enhancer Showcase & Controls (Right) -->
           <div class="enhancer-top-layout">
             <!-- LEFT: Mobile Elancia Character Equipment Window -->
-            <div class="equip-win">
+            <div class="enhancer-left-col">
+              <div class="equip-win">
               <div class="equip-tabs">
                 <button class="equip-tab active" onclick="showToast('장비창', '슬롯을 눌러 강화할 장비를 선택하세요.')">장비</button>
                 <button class="equip-tab" onclick="switchTab('gacha')">특수 · 펫</button>
@@ -1848,6 +1859,9 @@
                   <div id="eqDressBar" style="height:100%; width:0%; background:linear-gradient(90deg, #60A5FA, #F8E59B); transition:width 0.25s ease;"></div>
                 </div>
               </div>
+              
+
+            </div>
               <div id="logMiniWin" class="log-mini-win">
                 <div class="win-header">
                   <span style="font-size:11.5px; font-weight:700;">📋 강화 로그</span>
@@ -1861,7 +1875,6 @@
                   <div style="color:var(--inkSecondary);">장비창에서 슬롯을 고른 뒤 강화 버튼을 눌러 시작하세요.</div>
                 </div>
               </div>
-
             </div>
 
             <!-- RIGHT: Showcase + Prob Bar + Action Buttons + 4 KPIs -->
@@ -1891,7 +1904,7 @@
                   </div>
 
                   <div class="showcase-actions">
-                    <button id="btnOpenPreset" class="btn btn-butter" style="padding:6px 10px;" onclick="openPresetModal(true)">📂 부위 프리셋</button>
+                    
                     <div style="display:flex; gap:5px;">
                       <button id="btnUnequip" class="btn" style="padding:5px 9px; font-size:11.5px;" onclick="unequipCurrentSlot()" title="현재 슬롯 장비 벗기">👕 벗기</button>
                       <button id="btnLock" class="btn" style="padding:5px 9px; font-size:11.5px;" onclick="toggleLock()">🔒 잠금</button>
@@ -2450,7 +2463,7 @@
         <span style="letter-spacing:2px; color:var(--inkSecondary);">📎</span>
         <span><strong>모바일 일랜시아 툴</strong> · 2026.12.30 기준 · 강화·마법부여·뽑기·합성</span>
       </div>
-      <span class="footer-pill">@최칠득 ✨</span>
+      <span class="footer-pill">엘3 최칠득 ✨</span>
     </footer>
   </div>
 
@@ -6418,10 +6431,9 @@
       document.getElementById('presetModalList').innerHTML = sorted.length === 0
         ? '<div style="padding:18px; text-align:center; font-size:12.5px; color:var(--inkSecondary);">해당 조건의 프리셋이 없습니다.</div>'
         : sorted.map(it => {
-            const pTxt = it.price > 0 ? fmtCost(it.price, it.currency) : (it.currency === 'dia' ? '💎 0' : '🪙 0만 갈리드');
             const thumb = it.img
               ? `<img src="./assets/items/${encodeURIComponent(it.img)}" alt="" style="width:28px; height:28px; object-fit:contain; image-rendering:pixelated; flex-shrink:0;" onerror="this.style.display='none';" />`
-              : `<span style="width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;">${categorySvg(it.category).replace('<svg ', '<svg style="width:22px;height:22px;" ')}</span>`;
+              : `<span style="width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;">${itemIconSvg(it).replace('<svg ', '<svg style="width:22px;height:22px;" ')}</span>`;
             return `
               <div class="preset-row" onclick="selectPreset('${it.id}')">
                 <div style="display:flex; align-items:center; gap:8px; min-width:0;">
@@ -6430,7 +6442,6 @@
                   <strong style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escHtml(it.name)}</strong>
                   <span style="font-size:11px; color:var(--inkSecondary); flex-shrink:0;">${it.category}</span>
                 </div>
-                <span class="num" style="font-size:12px; color:var(--skyDeep); flex-shrink:0;">${pTxt}</span>
               </div>
             `;
           }).join('');
@@ -6886,19 +6897,25 @@
       if (it.isEmpty) { showToast('미착용 슬롯 👕', '먼저 장비를 입힌 뒤 강화하세요!'); openPresetModal(true); return; }
       if (it.locked) { showToast('잠금 상태', '잠금을 해제한 뒤 강화하세요.'); return; }
       if (!it.destroyed && (it.curLv ?? it.startLv) >= it.targetLv) it.curLv = it.startLv;
-      sfxClick();
+      try { sfxClick(); } catch (_) {}
       autoTimer = setInterval(() => {
         const cur = getCurItem();
-        doEnhance(true);
-        tone(460 + (cur.curLv ?? 1) * 44, 0.04, 'triangle', 0.04);
-        if (!cur.destroyed && (cur.curLv ?? 0) >= cur.targetLv) {
-          clearInterval(autoTimer); autoTimer = null;
-          sfxFanfare();
-          triggerShowcaseAnim('anim-success');
-          showToast('🔨 대장장이 상태 · 목표 도달 🎉', '🎉 강화 대성공!!', `${cur.name} +${cur.curLv}강 달성 (${sim.itemsUsed}개 소모)`, 't-butter');
+        const didRun = doEnhance(true);
+        const reached = !cur.destroyed && Number(cur.curLv ?? 0) >= Number(cur.targetLv);
+        if (!didRun || reached) {
+          const t = autoTimer;
+          autoTimer = null;
+          if (t) clearInterval(t);
           renderEnhancer();
-          openEnhanceLuckModal(cur);
+          if (reached) {
+            try { sfxFanfare(); } catch (_) {}
+            try { triggerShowcaseAnim('anim-success'); } catch (_) {}
+            try { showToast('🔨 대장장이 상태 · 목표 도달 🎉', '🎉 강화 대성공!!', `${cur.name} +${cur.curLv}강 달성 (${sim.itemsUsed}개 소모)`, 't-butter'); } catch (_) {}
+            setTimeout(() => openEnhanceLuckModal(cur), 60);
+          }
+          return;
         }
+        try { tone(460 + (cur.curLv ?? 1) * 44, 0.04, 'triangle', 0.04); } catch (_) {}
       }, 85);
       renderEnhancer();
     }
@@ -7934,23 +7951,49 @@
 
   
     // ==================== ENHANCEMENT LUCK MODAL ====================
+    // Same 7 probability cutoffs as Pet Gacha modal, distinct blacksmith-themed copy
     const ENH_LUCK_TIERS = [
-      { id: 1, icon: '⚡', title: '1단계 · 신의 망치질', rangeTxt: '파괴 0회', comp: '노파괴 스트레이트! 오늘 로또 사셔도 될 기세예요.' },
-      { id: 2, icon: '✨', title: '2단계 · 금손 대장장이', rangeTxt: '파괴 1~2회', comp: '손실 최소화 초고속 달성! 대장장이가 부러워해요.' },
-      { id: 3, icon: '🍀', title: '3단계 · 무난한 선방', rangeTxt: '파괴 3~6회', comp: '적당한 긴장감 끝에 깔끔하게 목표 달성!' },
-      { id: 4, icon: '🔥', title: '4단계 · 험난한 여정', rangeTxt: '파괴 7~14회', comp: '장비가 꽤 터졌지만 포기하지 않은 승리!' },
-      { id: 5, icon: '☔', title: '5단계 · 불굴의 의지', rangeTxt: '파괴 15회+', comp: '대장장이 단골 VIP 등극! 다음엔 원트 기원!' }
+      { id: 1, maxPct: 0.05,  icon: '⚡', title: '1단계 · 전설의 대장장이', comp: '달군 쇠가 한 번에 명검으로! 망치에 신이 깃들었어요.' },
+      { id: 2, maxPct: 0.30,  icon: '☄️', title: '2단계 · 모루 위의 기적', comp: '수많은 모루를 건너뛴 초희귀 강화! 손끝이 황금이에요.' },
+      { id: 3, maxPct: 1.50,  icon: '🎰', title: '3단계 · 상위 1% 손맛',   comp: '100명 중 1명 나오는 명품 장인 솜씨! 길드 자랑 각!' },
+      { id: 4, maxPct: 5.00,  icon: '🍀', title: '4단계 · 찰떡 불길',       comp: '장비도 지키고 주문서도 아낀 기분 좋은 대성공!' },
+      { id: 5, maxPct: 12.00, icon: '🎲', title: '5단계 · 든든한 담금질',   comp: '10명 중 1명꼴의 깔끔한 페이스! 평균보다 훨씬 빨라요.' },
+      { id: 6, maxPct: 25.00, icon: '🪙', title: '6단계 · 아슬아슬 세이브', comp: '파괴 지옥 문턱에서 극적으로 건져 올렸어요!' },
+      { id: 7, maxPct: 100.0, icon: '☔', title: '7단계 · 집념의 완주',     comp: '부서진 장비가 쌓여도 결국 해냈습니다! 다음엔 원트 기원!' }
     ];
 
     let enhLuckShowAll = false;
     let lastEnhLuckReport = null;
 
-    function getEnhanceLuckTier(breaks) {
-      if (breaks <= 0) return ENH_LUCK_TIERS[0];
-      if (breaks <= 2) return ENH_LUCK_TIERS[1];
-      if (breaks <= 6) return ENH_LUCK_TIERS[2];
-      if (breaks <= 14) return ENH_LUCK_TIERS[3];
-      return ENH_LUCK_TIERS[4];
+    function calcEnhanceSingleSuccessProb(startLv, targetLv, isBlessed) {
+      if (startLv >= targetLv) return 1;
+      let P = new Array(13).fill(0);
+      for (let lv = targetLv; lv <= 12; lv++) P[lv] = 1;
+      // Iterative Markov solve for P(reach targetLv before destroy)
+      for (let iter = 0; iter < 250; iter++) {
+        const nextP = P.slice();
+        for (let lv = 0; lv < targetLv; lv++) {
+          const pr = stepProbs(lv, isBlessed);
+          const up1 = Math.min(12, lv + 1);
+          const up2 = Math.min(12, lv + 2);
+          const dn1 = Math.max(0, lv - 1);
+          const stayCoeff = pr.pm;
+          const rhs = pr.p1 * P[up1] + pr.p2 * P[up2] + pr.pdn * P[dn1];
+          nextP[lv] = stayCoeff < 1 ? (rhs / (1 - stayCoeff)) : 0;
+        }
+        P = nextP;
+      }
+      return Math.min(1, Math.max(0.000001, P[Math.min(12, Math.max(0, startLv))]));
+    }
+
+    function getEnhanceLuckTier(startLv, targetLv, itemsUsed, isBlessed) {
+      const pSingle = calcEnhanceSingleSuccessProb(startLv, targetLv, isBlessed);
+      const n = Math.max(1, itemsUsed);
+      const cumProb = Math.min(1, Math.max(0, 1 - Math.pow(1 - pSingle, n)));
+      const pct = cumProb * 100;
+      const tier = ENH_LUCK_TIERS.find(t => pct <= t.maxPct) || ENH_LUCK_TIERS[ENH_LUCK_TIERS.length - 1];
+      const oneIn = cumProb > 0 ? Math.max(1, Math.round(1 / cumProb)) : 1;
+      return { tier, pct, oneIn, pSingle };
     }
 
     function renderEnhLuckLadder(activeId) {
@@ -7966,7 +8009,7 @@
                 <strong style="color:${isMe ? '#9A3412' : 'var(--inkPrimary)'};">${t.icon} ${t.title}</strong>
                 <span style="color:var(--inkSecondary); font-size:11px; word-break:keep-all;">${t.comp}</span>
               </div>
-              ${isMe ? '<span class="luck-step-badge">◀ 지금 여기!</span>' : `<span class="num" style="font-size:10.5px; color:var(--inkSecondary); white-space:nowrap;">${t.rangeTxt}</span>`}
+              ${isMe ? '<span class="luck-step-badge">◀ 지금 여기!</span>' : `<span class="num" style="font-size:10.5px; color:var(--inkSecondary); white-space:nowrap;">${t.id === 7 ? '완주' : '≤' + t.maxPct + '%'}</span>`}
             </div>
           `;
         }).join('');
@@ -7983,15 +8026,17 @@
       const itemsUsed = sim.itemsUsed || 1;
       const scrollsUsed = sim.scrollsUsed || 0;
       const greatSucc = sim.greatSucc || 0;
-      const tier = getEnhanceLuckTier(breaks);
-      lastEnhLuckReport = { it, breaks, tries, itemsUsed, scrollsUsed, greatSucc, tier };
+      const isB = state.scrollMode === 'blessed';
+      const { tier, pct, oneIn } = getEnhanceLuckTier(it.startLv ?? 0, it.curLv ?? it.targetLv, itemsUsed, isB);
+      lastEnhLuckReport = { it, breaks, tries, itemsUsed, scrollsUsed, greatSucc, tier, pct, oneIn };
 
       const box = document.getElementById('enhLuckSpriteBox');
       if (box) box.innerHTML = renderItemIconHtml(it);
       document.getElementById('enhLuckTierTag').textContent = `${tier.icon} ${tier.title}`;
       document.getElementById('enhLuckMainTitle').textContent = `[${it.name}] +${it.curLv}강 목표 달성!`;
+      const pctStr = pct < 0.01 ? pct.toFixed(4) : pct.toFixed(2);
       document.getElementById('enhLuckStatLine').textContent =
-        `시도 ${tries}회 · 장비 ${itemsUsed}개 · 주문서 ${scrollsUsed}장 · 파괴 ${breaks}회` + (greatSucc > 0 ? ` · 대성공 ${greatSucc}회` : '');
+        `장비 ${itemsUsed}개 이내 달성 확률 ${pctStr}% (약 ${oneIn.toLocaleString()}명 중 1명꼴) · 시도 ${tries}회 · 파괴 ${breaks}회` + (greatSucc > 0 ? ` · 대성공 ${greatSucc}회` : '');
       document.getElementById('enhLuckMetaphor').textContent = `👉 ${tier.comp}`;
 
       enhLuckShowAll = false;
