@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>모바일 일랜시아 뽑기툴</title>
+  <style>
+    /* Paperlogy Webfont (Medium 500 & Bold 700) */
+    @font-face {
+      font-family: 'Paperlogy';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-5Medium.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Paperlogy';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bgSky: #9DC3EB;
+      --skyAccent: #7CADE5;
+      --skyDeep: #588BC9;
+      --cottonPink: #F4A5C8;
+      --butterCream: #F7E396;
+      --lilacBead: #C9B3F0;
+      --inkPrimary: #253247;
+      --inkSecondary: #6B7D96;
+      --winBg: rgba(255, 255, 255, 0.92);
+      --borderSky: #B8D4F2;
+      --borderSoft: #D7E6F7;
+      --shadowSoft: 0 8px 24px rgba(37, 50, 71, 0.10), 0 2px 6px rgba(88, 139, 201, 0.12);
+    }
+
+    *, *::before, *::after,
+    html, body, input, button, select, textarea, code, pre, table, th, td {
+      box-sizing: border-box;
+      font-family: 'Paperlogy', 'Apple SD Gothic Neo', sans-serif !important;
+      letter-spacing: -0.02em;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-weight: 500;
+      color: var(--inkPrimary);
+      background-color: var(--bgSky);
+      background-image:
+        radial-gradient(circle at 14% 12%, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0) 32%),
+        radial-gradient(circle at 86% 18%, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0) 34%),
+        radial-gradient(circle at 50% 88%, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0) 40%),
+        linear-gradient(rgba(255, 255, 255, 0.24) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.24) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, strong, th, button { font-weight: 700; }
+    .num { font-variant-numeric: tabular-nums; font-weight: 700; }
+
+    /* Retro OS Top Bar */
+    .os-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--borderSky);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .os-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--inkPrimary);
+    }
+    .os-dot-group {
+      display: inline-flex;
+      gap: 5px;
+      margin-right: 2px;
+    }
+    .os-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(37, 50, 71, 0.18);
+    }
+    .os-dot.p { background: var(--cottonPink); }
+    .os-dot.b { background: var(--butterCream); }
+    .os-dot.s { background: var(--skyAccent); }
+
+    .os-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .date-badge {
+      background: #EDF4FC;
+      border: 1.5px solid var(--borderSky);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--skyDeep);
+    }
+
+    /* Main Container */
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 14px 12px 84px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Browser-Style Tabs */
+    .tabs-bar {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      padding: 0 8px;
+      margin-bottom: -13.5px;
+      position: relative;
+      z-index: 5;
+    }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--inkSecondary);
+      border: 1.5px solid var(--borderSky);
+      border-bottom: none;
+      border-radius: 11px 11px 0 0;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .tab-btn:hover { background: rgba(255, 255, 255, 0.88); color: var(--inkPrimary); }
+    .tab-btn.active {
+      background: var(--winBg);
+      color: var(--inkPrimary);
+      padding-bottom: 10px;
+      box-shadow: 0 -2px 8px rgba(88, 139, 201, 0.10);
+    }
+
+    /* Retro Window Card */
+    .win-card {
+      background: var(--winBg);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid var(--borderSky);
+      border-radius: 14px;
+      box-shadow: var(--shadowSoft);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .win-header {
+      background: linear-gradient(90deg, #EBF4FD 0%, #F5F9FF 100%);
+      border-bottom: 1.5px solid var(--borderSoft);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .win-title { font-size: 13.5px; font-weight: 700; color: var(--inkPrimary); }
+    .win-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      background: #FFFFFF;
+      color: var(--inkPrimary);
+      border: 1.5px solid var(--borderSky);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      box-shadow: 0 2px 0 rgba(88, 139, 201, 0.16);
+      transition: transform 0.08s ease, background-color 0.12s ease, border-color 0.12s ease;
+      user-select: none;
+    }
+    .btn:hover:not(:disabled) { background: #F0F7FF; border-color: var(--skyAccent); transform: translateY(-1px); }
+    .btn:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+
+    .btn-sky { background: var(--skyAccent); color: #FFFFFF; border-color: var(--skyDeep); }
+    .btn-sky:hover:not(:disabled) { background: var(--skyDeep); border-color: var(--skyDeep); }
+    .btn-butter { background: var(--butterCream); color: var(--inkPrimary); border-color: #E0C55B; }
+    .btn-butter:hover:not(:disabled) { background: #F4DB7A; border-color: #D4B647; }
+    .btn-pink { background: var(--cottonPink); color: var(--inkPrimary); border-color: #DF81AC; }
+    .btn-pink:hover:not(:disabled) { background: #EE92BB; border-color: #D66E9D; }
+    .btn-lilac { background: var(--lilacBead); color: var(--inkPrimary); border-color: #AE93DF; }
+    .btn-lilac:hover:not(:disabled) { background: #BDA3EA; border-color: #9C7ED6; }
+
+    .inp, .sel {
+      background: #FFFFFF;
+      color: var(--inkPrimary);
+      border: 1.5px solid var(--borderSky);
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 12.5px;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.12s ease, box-shadow 0.12s ease;
+    }
+    .inp:focus, .sel:focus {
+      border-color: var(--skyDeep);
+      box-shadow: 0 0 0 3px rgba(124, 173, 229, 0.28);
+    }
+
+    /* Sub Panels */
+    .panel {
+      background: #FFFFFF;
+      border: 1.5px solid var(--borderSoft);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .panel-sky { background: #F3F8FE; border-color: var(--borderSky); }
+    .panel-butter { background: #FEFCEB; border-color: #EFE098; }
+    .panel-pink { background: #FEF2F7; border-color: #F4C4D8; }
+
+    /* Grade Badges & Showcase Glows */
+    .grade-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1.5px solid currentColor;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .g-일반 { color: #475569; background: #F1F5F9; border-color: #94A3B8; }
+    .g-고급 { color: #166534; background: #ECFDF5; border-color: #4ADE80; }
+    .g-희귀 { color: #1D4ED8; background: #EFF6FF; border-color: #60A5FA; }
+    .g-영웅 { color: #6B21A8; background: #FAF5FF; border-color: #C084FC; }
+    .g-전설 { color: #C2410C; background: #FFF7ED; border-color: #FB923C; }
+
+    .showcase-card {
+      border-radius: 14px;
+      border: 2px solid var(--borderSky);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .glow-일반 { border-color: #94A3B8; background: linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 100%); box-shadow: 0 6px 20px rgba(148, 163, 184, 0.20); }
+    .glow-고급 { border-color: #4ADE80; background: linear-gradient(135deg, #FFFFFF 0%, #ECFDF5 100%); box-shadow: 0 6px 20px rgba(74, 222, 128, 0.22); }
+    .glow-희귀 { border-color: #60A5FA; background: linear-gradient(135deg, #FFFFFF 0%, #EFF6FF 100%); box-shadow: 0 6px 20px rgba(96, 165, 250, 0.24); }
+    .glow-영웅 { border-color: #C084FC; background: linear-gradient(135deg, #FFFFFF 0%, #FAF5FF 100%); box-shadow: 0 6px 20px rgba(192, 132, 252, 0.26); }
+    .glow-전설 { border-color: #FB923C; background: linear-gradient(135deg, #FFFFFF 0%, #FFF7ED 100%); box-shadow: 0 6px 22px rgba(251, 146, 60, 0.28); }
+
+    /* Showcase Animations */
+    @keyframes animSuccess {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.03); box-shadow: 0 0 28px rgba(124, 173, 229, 0.65); }
+      100% { transform: scale(1); }
+    }
+    @keyframes animDestroy {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); background: #FFE4EE; }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .anim-success { animation: animSuccess 0.36s ease; }
+    .anim-destroy { animation: animDestroy 0.38s ease; }
+
+    /* 96x96 Pixelated Item Preview Frame */
+    .item-frame {
+      width: 96px;
+      height: 96px;
+      border-radius: 14px;
+      border: 2px solid var(--borderSky);
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: inset 0 2px 8px rgba(37, 50, 71, 0.06);
+      overflow: hidden;
+    }
+    .item-frame:hover::after {
+      content: '📷 변경';
+      position: absolute;
+      inset: 0;
+      background: rgba(37, 50, 71, 0.56);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .item-frame img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      image-rendering: pixelated;
+    }
+    .item-frame svg {
+      width: 68px;
+      height: 68px;
+      image-rendering: pixelated;
+    }
+
+    .showcase-meta {
+      flex: 1;
+      min-width: 190px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .showcase-lv {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--skyDeep);
+    }
+    .showcase-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      align-items: flex-end;
+    }
+
+    /* Progress Bar */
+    .prog-track {
+      height: 14px;
+      background: #E4EFFB;
+      border: 1.5px solid var(--borderSky);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+    .prog-fill-1 { background: var(--skyAccent); height: 100%; transition: width 0.2s ease; }
+    .prog-fill-2 { background: var(--lilacBead); height: 100%; transition: width 0.2s ease; }
+    .prog-fill-pity { background: linear-gradient(90deg, var(--skyAccent), var(--cottonPink)); height: 100%; transition: width 0.2s ease; }
+
+    /* Stat Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .kpi-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--borderSoft);
+      border-radius: 11px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .kpi-lbl { font-size: 11px; font-weight: 700; color: var(--inkSecondary); }
+    .kpi-val { font-size: 15px; font-weight: 700; color: var(--inkPrimary); }
+    .kpi-sub { font-size: 11px; color: var(--inkSecondary); }
+
+    .field-lbl {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--inkSecondary);
+      margin-bottom: 4px;
+    }
+
+    /* Log Box */
+    .log-box {
+      height: 156px;
+      overflow-y: auto;
+      padding: 10px 12px;
+      background: #FFFFFF;
+      font-size: 12.5px;
+      line-height: 1.65;
+    }
+    .log-destroy-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      padding: 4px 9px;
+      margin: 4px 0;
+      border-radius: 8px;
+      background: #FEF2F7;
+      border: 1.5px solid #F4C4D8;
+      color: #9D2D59;
+      font-weight: 700;
+    }
+    .destroy-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--cottonPink);
+      color: var(--inkPrimary);
+      border: 1.5px solid #D979A4;
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Gacha Grid & Pet Sprites */
+    .gacha-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .gacha-card {
+      border: 1.5px solid var(--borderSoft);
+      border-radius: 11px;
+      background: #FFFFFF;
+      padding: 9px 7px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .gacha-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(88, 139, 201, 0.16); }
+    .pet-sprite-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      border: 1.5px solid var(--borderSoft);
+      background: #F8FBFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .pet-img {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+      image-rendering: pixelated;
+    }
+    .pet-fallback-badge {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1.5px dashed currentColor;
+    }
+
+    /* Tables */
+    .tbl-wrap {
+      overflow-x: auto;
+      border: 1.5px solid var(--borderSoft);
+      border-radius: 10px;
+      background: #FFFFFF;
+    }
+    table.tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    table.tbl th {
+      background: #EDF4FC;
+      color: var(--inkPrimary);
+      padding: 8px 10px;
+      border-bottom: 1.5px solid var(--borderSky);
+      text-align: left;
+      white-space: nowrap;
+    }
+    table.tbl td {
+      padding: 7px 10px;
+      border-bottom: 1px solid #EEF4FB;
+      vertical-align: middle;
+    }
+
+    /* Collapsible Details */
+    details.pkg-details {
+      border: 1.5px solid var(--borderSky);
+      border-radius: 11px;
+      background: #FFFFFF;
+      overflow: hidden;
+    }
+    details.pkg-details summary {
+      padding: 9px 12px;
+      background: #F3F8FE;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+    details.pkg-details summary::-webkit-details-marker { display: none; }
+
+    /* Modal & Toast */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(37, 50, 71, 0.42);
+      backdrop-filter: blur(3px);
+      z-index: 150;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-win { width: 100%; max-width: 480px; max-height: 82vh; }
+
+    .preset-list {
+      max-height: 52vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 2px;
+    }
+    .preset-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1.5px solid var(--borderSoft);
+      border-radius: 9px;
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: all 0.1s ease;
+    }
+    .preset-row:hover { background: #F0F7FF; border-color: var(--skyAccent); }
+
+    .toast-win {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 200;
+      max-width: 320px;
+      display: none;
+    }
+    .toast-win.show { display: block; }
+
+    /* Footer */
+    .footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--inkPrimary);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1.5px solid var(--borderSky);
+      border-radius: 11px;
+      padding: 8px 14px;
+    }
+
+    /* Mobile Bottom Dock */
+    .mobile-dock { display: none; }
+
+    @media (max-width: 768px) {
+      .wrap { padding: 10px 8px 78px; }
+      .tabs-bar { display: none; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gacha-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .form-grid-1 { grid-template-columns: 1fr 1fr !important; }
+      .form-grid-2 { grid-template-columns: 1fr 1fr !important; }
+      .enh-action-grid { grid-template-columns: 1fr 1fr !important; }
+      .gacha-action-grid { grid-template-columns: 1fr 1fr !important; }
+      .showcase-card { padding: 13px; gap: 12px; }
+      .showcase-actions { flex-direction: row; width: 100%; justify-content: flex-end; }
+      .mobile-dock {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        position: fixed;
+        left: 0; right: 0; bottom: 0;
+        z-index: 120;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(10px);
+        border-top: 1.5px solid var(--borderSky);
+        padding: 7px 8px;
+        gap: 7px;
+      }
+      .mob-btn {
+        background: #FFFFFF;
+        border: 1.5px solid var(--borderSky);
+        border-radius: 9px;
+        padding: 9px 4px;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--inkPrimary);
+        cursor: pointer;
+      }
+      .mob-btn.active { background: var(--skyAccent); color: #FFFFFF; border-color: var(--skyDeep); }
+      .toast-win { bottom: 68px; left: 10px; right: 10px; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Retro OS Top Bar -->
+  <header class="os-topbar">
+    <div class="os-brand">
+      <span class="os-dot-group" aria-hidden="true">
+        <span class="os-dot p"></span>
+        <span class="os-dot b"></span>
+        <span class="os-dot s"></span>
+      </span>
+      <span>모바일 일랜시아 뽑기툴</span>
+    </div>
+    <div class="os-right">
+      <span class="date-badge num">2026.12.30 테스트</span>
+      <button id="btnSound" class="btn" style="padding:4px 10px; font-size:11.5px;" onclick="toggleSound()">🔊 사운드 ON</button>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <!-- 3 Browser-Style Tabs -->
+    <nav class="tabs-bar">
+      <button id="tab-enhancer" class="tab-btn active" onclick="switchTab('enhancer')">🔨 가상강화</button>
+      <button id="tab-gacha" class="tab-btn" onclick="switchTab('gacha')">🐾 펫·탈것 뽑기</button>
+      <button id="tab-config" class="tab-btn" onclick="switchTab('config')">⚙️ 1~12강 설정</button>
+    </nav>
+
+    <!-- Main Retro OS Window -->
+    <main class="win-card">
+      <div class="win-header">
+        <span id="winTitle" class="win-title">🔨 가상강화</span>
+        <span style="font-size:11.5px; color:var(--inkSecondary); font-weight:700;">Swingset Pastel OS</span>
+      </div>
+
+      <div class="win-body">
+        <!-- ==================== TAB 1: 🔨 가상강화 ==================== -->
+        <section id="view-enhancer" style="display:flex; flex-direction:column; gap:12px;">
+          <!-- TOP: Item Showcase Card -->
+          <div id="showcaseCard" class="showcase-card glow-희귀">
+            <div style="display:flex; align-items:center; gap:14px; flex:1; min-width:240px;">
+              <!-- 96x96 Pixelated Item Preview Frame -->
+              <div id="itemFrame" class="item-frame" title="클릭하여 아이템 이미지 업로드" onclick="triggerItemUpload()"></div>
+              <input id="itemFileInp" type="file" accept="image/png,image/webp,image/jpeg" style="display:none;" onchange="handleItemUpload(event)" />
+
+              <div class="showcase-meta">
+                <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+                  <span id="scGrade" class="grade-badge g-희귀">희귀</span>
+                  <span id="scCat" style="font-size:11.5px; font-weight:700; color:var(--inkSecondary);">방패</span>
+                  <span id="scLockBadge" style="font-size:11.5px; font-weight:700; color:var(--inkSecondary);"></span>
+                </div>
+                <div style="display:flex; align-items:baseline; gap:9px; flex-wrap:wrap;">
+                  <span id="scLv" class="showcase-lv num">+1</span>
+                  <strong id="scName" style="font-size:18px; color:var(--inkPrimary);">고블린의 방패</strong>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <span id="scPriceBadge" class="num" style="font-size:12.5px; background:rgba(255,255,255,0.85); border:1.5px solid var(--borderSky); border-radius:7px; padding:2px 9px;">🪙 0만 갈리드</span>
+                  <span id="scDiaKrw" class="num" style="font-size:11.5px; color:#9D2D59; display:none;"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase-actions">
+              <button class="btn btn-butter" onclick="openPresetModal()">📂 프리셋</button>
+              <button id="btnLock" class="btn" onclick="toggleLock()">🔒 잠금</button>
+            </div>
+          </div>
+
+          <!-- MIDDLE: Success Rate Progress Bar -->
+          <div class="panel panel-sky" style="gap:7px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <span style="font-size:12.5px; font-weight:700;">다음 강화 확률</span>
+              <span id="probHeadline" class="num" style="font-size:14.5px; color:var(--skyDeep);">100.0%</span>
+            </div>
+            <div class="prog-track">
+              <div id="progFill1" class="prog-fill-1" style="width:100%;"></div>
+              <div id="progFill2" class="prog-fill-2" style="width:0%;"></div>
+            </div>
+            <div id="probBreakdown" class="num" style="font-size:12px; color:var(--inkPrimary);"></div>
+          </div>
+
+          <!-- MIDDLE: Action Buttons -->
+          <div class="enh-action-grid" style="display:grid; grid-template-columns: 1fr 1.5fr 0.7fr; gap:9px;">
+            <button id="btnEnh1" class="btn btn-sky" style="padding:11px; font-size:14px;" onclick="onClickEnhance1()">🔨 1회 강화</button>
+            <button id="btnEnhAuto" class="btn btn-butter" style="padding:11px; font-size:14px;" onclick="toggleAutoEnhance()">🎯 목표(+5)까지 강화</button>
+            <button class="btn" style="padding:11px; font-size:13px;" onclick="resetEnhancer()">↺ 초기화</button>
+          </div>
+
+          <!-- MIDDLE: 4 Compact Stat Cards -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-lbl">시도 / 성공 / 파괴</div>
+              <div id="kpiTries" class="kpi-val num">0 / 0 / 0</div>
+              <div id="kpiMaxLv" class="kpi-sub">최고 +1강</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-lbl">누적 소모 (아이템·주문서)</div>
+              <div id="kpiUsed" class="kpi-val num">1개 / 0장</div>
+              <div id="kpiScrollMode" class="kpi-sub">일반 강화서</div>
+            </div>
+            <div class="kpi-card panel-pink">
+              <div class="kpi-lbl">누적 비용</div>
+              <div id="kpiCost" class="kpi-val num">🪙 0만 갈리드</div>
+              <div id="kpiCostSub" class="kpi-sub">-</div>
+            </div>
+            <div class="kpi-card panel-butter">
+              <div class="kpi-lbl">마르코프 체인 기대값</div>
+              <div id="kpiEvItems" class="kpi-val num">-</div>
+              <div id="kpiEvCost" class="kpi-sub">-</div>
+            </div>
+          </div>
+
+          <!-- LOWER: Direct Input Panel (Below Showcase & Actions) -->
+          <div class="panel">
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+              <strong style="font-size:13px;">✏️ 아이템 & 강화 설정</strong>
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <button id="btnScrollNorm" class="btn btn-sky" style="padding:5px 11px;" onclick="setScrollMode('normal')">📜 일반 강화서</button>
+                <button id="btnScrollBless" class="btn" style="padding:5px 11px;" onclick="setScrollMode('blessed')">✨ 축복 강화서</button>
+              </div>
+            </div>
+
+            <!-- Row 1: 아이템명, 등급, 분류, 가격 & 통화 -->
+            <div class="form-grid-1" style="display:grid; grid-template-columns: 1.35fr 0.7fr 0.7fr 1.45fr; gap:9px;">
+              <div>
+                <label class="field-lbl">아이템명</label>
+                <input id="inpName" class="inp" style="width:100%;" placeholder="아이템명 입력" oninput="setCurField('name', this.value)" />
+              </div>
+              <div>
+                <label class="field-lbl">등급</label>
+                <select id="inpGrade" class="sel" style="width:100%;" onchange="setCurField('grade', this.value)">
+                  <option value="일반">일반</option>
+                  <option value="고급">고급</option>
+                  <option value="희귀">희귀</option>
+                  <option value="영웅">영웅</option>
+                  <option value="전설">전설</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-lbl">분류</label>
+                <select id="inpCat" class="sel" style="width:100%;" onchange="setCurField('category', this.value)">
+                  <option value="무기">무기</option>
+                  <option value="방패">방패</option>
+                  <option value="방어구">방어구</option>
+                  <option value="반지">반지</option>
+                  <option value="목걸이">목걸이</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-lbl">가격 & 통화</label>
+                <div style="display:flex; gap:5px;">
+                  <input id="inpPrice" class="inp num" style="width:100%;" type="number" min="0" value="0" oninput="setCurNum('price', this.value)" />
+                  <select id="inpCurr" class="sel" onchange="setCurField('currency', this.value)">
+                    <option value="galid">🪙 만 갈리드</option>
+                    <option value="dia">💎 다이아</option>
+                    <option value="krw">💵 원</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 2: 시작 강화, 목표 강화, 일반 강화서, 축복 강화서, 주문서 가격 고정 -->
+            <div class="form-grid-2" style="display:grid; grid-template-columns: 1fr 1fr 0.95fr 0.95fr auto; gap:9px; align-items:end;">
+              <div>
+                <label class="field-lbl">시작 강화</label>
+                <div style="display:flex; gap:4px;">
+                  <button class="btn" style="padding:5px 9px;" onclick="adjStart(-1)">-</button>
+                  <input id="inpStart" class="inp num" style="width:100%; text-align:center;" type="number" min="0" max="11" value="1" onchange="setStartLv(this.value)" />
+                  <button class="btn" style="padding:5px 9px;" onclick="adjStart(1)">+</button>
+                </div>
+              </div>
+              <div>
+                <label class="field-lbl">목표 강화</label>
+                <div style="display:flex; gap:4px;">
+                  <button class="btn" style="padding:5px 9px;" onclick="adjTarget(-1)">-</button>
+                  <input id="inpTarget" class="inp num" style="width:100%; text-align:center;" type="number" min="1" max="12" value="5" onchange="setTargetLv(this.value)" />
+                  <button class="btn" style="padding:5px 9px;" onclick="adjTarget(1)">+</button>
+                </div>
+              </div>
+              <div>
+                <label class="field-lbl">일반 강화서</label>
+                <input id="inpNormScroll" class="inp num" style="width:100%;" type="number" min="0" value="0" oninput="setCurNum('normScroll', this.value)" />
+              </div>
+              <div>
+                <label class="field-lbl">축복 강화서</label>
+                <input id="inpBlessScroll" class="inp num" style="width:100%;" type="number" min="0" value="0" oninput="setCurNum('blessScroll', this.value)" />
+              </div>
+              <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; background:#F3F8FE; border:1.5px solid var(--borderSky); border-radius:8px; padding:6px 10px; height:34px; cursor:pointer; white-space:nowrap;">
+                <input id="chkLockScroll" type="checkbox" onchange="toggleLockScroll(this.checked)" />
+                <span>주문서 가격 고정</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- LOG SECTION -->
+          <div class="win-card" style="box-shadow:none; border-radius:12px;">
+            <div class="win-header" style="background:linear-gradient(90deg, #FEF2F7 0%, #FFF7FA 100%); padding:6px 12px;">
+              <span style="font-size:12.5px; font-weight:700;">📋 강화 로그</span>
+              <button class="btn" style="padding:3px 9px; font-size:11px;" onclick="clearLog()">비우기</button>
+            </div>
+            <div id="logBody" class="log-box">
+              <div style="color:var(--inkSecondary);">강화 버튼을 눌러 시작하세요.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 2: 🐾 펫·탈것 뽑기 ==================== -->
+        <section id="view-gacha" style="display:none; flex-direction:column; gap:12px;">
+          <!-- Top Bar -->
+          <div class="panel panel-sky" style="flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+              <button id="btnModePet" class="btn btn-sky" onclick="setGachaMode('pet')">🐾 펫 소환</button>
+              <button id="btnModeMount" class="btn" onclick="setGachaMode('mount')">🐎 탈것 소환</button>
+              <span style="font-size:12px; font-weight:700; margin-left:4px;">천장</span>
+              <input id="inpPityMax" class="inp num" style="width:74px; text-align:right;" type="number" min="100" step="100" value="1200" onchange="setPityMax(this.value)" />
+              <span style="font-size:12px; font-weight:700; margin-left:4px;">100💎 시세</span>
+              <input id="inpDia100" class="inp num" style="width:76px; text-align:right;" type="number" min="100" step="25" value="1375" onchange="setDia100(this.value)" />
+              <span style="font-size:12px; font-weight:700;">원</span>
+            </div>
+            <button class="btn btn-butter" style="font-size:11.5px;" onclick="openPityNotice()">📌 누적 소환 보상 안내 — 따로 열어볼까요?</button>
+          </div>
+
+          <!-- 4 Cost Summary Cards (Package First, then Diamond) -->
+          <div class="kpi-grid">
+            <div class="kpi-card panel-butter">
+              <div class="kpi-lbl">🎁 패키지 기준 평균 예상비용</div>
+              <div id="gEvPkgAvg" class="kpi-val num">-</div>
+              <div id="gEvPkgAvgSub" class="kpi-sub">-</div>
+            </div>
+            <div class="kpi-card panel-pink">
+              <div class="kpi-lbl" style="color:#9D2D59;">🎁 패키지 기준 천장 확정 비용</div>
+              <div id="gEvPkgMax" class="kpi-val num" style="color:#9D2D59;">-</div>
+              <div id="gEvPkgMaxSub" class="kpi-sub">-</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-lbl">💎 다이아깡 비교 (100💎/회)</div>
+              <div id="gEvDiaAvg" class="kpi-val num">-</div>
+              <div id="gEvDiaMaxSub" class="kpi-sub">-</div>
+            </div>
+            <div class="kpi-card panel-sky">
+              <div class="kpi-lbl">현재 시뮬 누적 소모</div>
+              <div id="gSimSpent" class="kpi-val num" style="color:var(--skyDeep);">💵 0원</div>
+              <div id="gSimSpentSub" class="kpi-sub">0회 · 천장 0/1200</div>
+              <div class="prog-track" style="height:8px; margin-top:4px;">
+                <div id="gPityBar" class="prog-fill-pity" style="width:0%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Summon Controls -->
+          <div class="gacha-action-grid" style="display:grid; grid-template-columns: 1fr 1fr 1.5fr 0.65fr; gap:9px;">
+            <button class="btn" style="padding:10px; font-size:13.5px;" onclick="pullGacha(10)">10회 뽑기</button>
+            <button class="btn btn-sky" style="padding:10px; font-size:13.5px;" onclick="pullGacha(100)">100회 뽑기</button>
+            <button id="btnPullLeg" class="btn btn-butter" style="padding:10px; font-size:13.5px;" onclick="togglePullLegendary()">👑 전설까지 뽑기</button>
+            <button class="btn" style="padding:10px;" onclick="resetGacha()">↺ 초기화</button>
+          </div>
+
+          <!-- Speed & Counts -->
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; font-size:12px;">
+            <div style="display:flex; gap:5px; align-items:center;">
+              <strong>연출 속도</strong>
+              <button id="spd1" class="btn" style="padding:3px 9px; font-size:11px;" onclick="setSpeed(220,'spd1')">보통</button>
+              <button id="spd2" class="btn btn-sky" style="padding:3px 9px; font-size:11px;" onclick="setSpeed(75,'spd2')">빠름</button>
+              <button id="spd3" class="btn" style="padding:3px 9px; font-size:11px;" onclick="setSpeed(18,'spd3')">초고속</button>
+            </div>
+            <span id="gachaCountTxt" class="num" style="color:var(--inkSecondary);">전설 0 · 영웅 0 · 희귀 0 · 고급 0 · 일반 0</span>
+          </div>
+
+          <!-- Pulled Results Grid -->
+          <div class="panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">
+              <strong style="font-size:13px;">소환 결과 (카드 클릭 시 상세 스탯)</strong>
+              <span style="font-size:11px; color:var(--inkSecondary);">전설 0.015% · 영웅 0.2% · 희귀 2.1% · 고급 23% · 일반 74.685%</span>
+            </div>
+            <div id="gachaGrid" class="gacha-grid">
+              <div style="grid-column:1/-1; text-align:center; padding:26px 8px; color:var(--inkSecondary); font-size:13px;">
+                소환 버튼을 눌러 뽑기를 시작하세요.
+              </div>
+            </div>
+          </div>
+
+          <!-- Selected Pet/Mount Detail Panel -->
+          <div id="gachaDetail" class="panel" style="display:none; flex-direction:row; align-items:center; gap:14px; flex-wrap:wrap;">
+            <div id="gachaDetailImg" class="pet-sprite-box" style="width:72px; height:72px;"></div>
+            <div style="flex:1; min-width:200px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                <span id="gachaDetailGrade" class="grade-badge">전설</span>
+                <strong id="gachaDetailName" style="font-size:16px;">-</strong>
+              </div>
+              <div id="gachaDetailStats" style="font-size:12.5px; color:var(--inkPrimary);">-</div>
+            </div>
+          </div>
+
+          <!-- Collapsible Editable Package Table -->
+          <details class="pkg-details">
+            <summary>
+              <span>📦 패키지 가격·장수 편집</span>
+              <span style="font-size:11.5px; color:var(--skyDeep);">열기 ▼</span>
+            </summary>
+            <div style="padding:11px; display:flex; flex-direction:column; gap:9px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                <span id="pkgPlanText" style="font-size:12px; font-weight:700; color:var(--inkPrimary);"></span>
+                <button class="btn" style="padding:3px 9px; font-size:11px;" onclick="resetPackages()">기본값 복원</button>
+              </div>
+              <div class="tbl-wrap">
+                <table class="tbl">
+                  <thead><tr><th>패키지명</th><th>가격 (원)</th><th>소환 횟수</th><th>최대 구매</th><th>1회 단가</th></tr></thead>
+                  <tbody id="pkgTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <!-- ==================== TAB 3: ⚙️ 1~12강 설정 ==================== -->
+        <section id="view-config" style="display:none; flex-direction:column; gap:12px;">
+          <div class="panel panel-sky" style="flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <strong style="font-size:13px;">✨ 축복 +2 점프 확률 (%)</strong>
+              <input id="cfgJumpPct" class="inp num" style="width:72px; text-align:right;" type="number" min="0" max="100" value="33" onchange="saveConfig()" />
+              <span style="font-size:11.5px; color:var(--inkSecondary);">(실패 시 일반과 동일하게 파괴)</span>
+            </div>
+            <button class="btn" onclick="resetConfig()">↺ 기본값 복원</button>
+          </div>
+
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>구간</th><th>성공 확률 (%)</th><th>실패 결과</th><th>수수료</th></tr></thead>
+              <tbody id="cfgTbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-bar">
+      <span>moransia.github.io · 2026.12.30 테스트 · @최칠득</span>
+    </footer>
+  </div>
+
+  <!-- Mobile Bottom Dock -->
+  <nav class="mobile-dock">
+    <button id="mob-enhancer" class="mob-btn active" onclick="switchTab('enhancer')">🔨 가상강화</button>
+    <button id="mob-gacha" class="mob-btn" onclick="switchTab('gacha')">🐾 펫·탈것</button>
+    <button id="mob-config" class="mob-btn" onclick="switchTab('config')">⚙️ 1~12강</button>
+  </nav>
+
+  <!-- Alphabetical Preset Modal -->
+  <div id="presetModal" class="modal-bg" onclick="if(event.target===this) closePresetModal()">
+    <div class="win-card modal-win">
+      <div class="win-header">
+        <span class="win-title">📂 아이템 프리셋 (가나다순)</span>
+        <button class="btn" style="padding:3px 9px; font-size:11px;" onclick="closePresetModal()">✕</button>
+      </div>
+      <div class="win-body" style="gap:9px;">
+        <input id="presetSearch" class="inp" style="width:100%;" placeholder="아이템 검색..." oninput="renderPresetModalList()" />
+        <div id="presetModalList" class="preset-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pity Notice Modal -->
+  <div id="pityModal" class="modal-bg" onclick="if(event.target===this) closePityNotice()">
+    <div class="win-card modal-win" style="max-width:400px;">
+      <div class="win-header" style="background:linear-gradient(90deg, #FEF2F7 0%, #FFF7FA 100%);">
+        <span class="win-title">📌 누적 소환 보상 안내</span>
+        <button class="btn" style="padding:3px 9px; font-size:11px;" onclick="closePityNotice()">✕</button>
+      </div>
+      <div class="win-body" style="text-align:center; gap:12px;">
+        <div class="panel panel-pink" style="font-size:13.5px; font-weight:700; color:#9D2D59; line-height:1.6;">
+          누적 소환 보상으로 획득한 소환권은<br/>누적 소환 횟수에 포함되지 않습니다.
+        </div>
+        <button class="btn btn-sky" style="margin:0 auto; min-width:96px;" onclick="closePityNotice()">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toastWin" class="win-card toast-win">
+    <div class="win-header" style="padding:5px 10px;">
+      <span id="toastTitle" style="font-size:12px; font-weight:700;">알림</span>
+      <button class="btn" style="padding:1px 7px; font-size:10px;" onclick="hideToast()">✕</button>
+    </div>
+    <div id="toastMsg" style="padding:9px 11px; font-size:12.5px; font-weight:700; background:#FFFFFF;"></div>
+  </div>
+
+  <script>
+    // ==================== CUTE WEB AUDIO SFX ====================
+    let soundOn = true, audioCtx = null;
+    function getAC() {
+      if (!audioCtx) {
+        const C = window.AudioContext || window.webkitAudioContext;
+        if (C) audioCtx = new C();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+    function tone(freq, dur, type = 'triangle', vol = 0.08, delay = 0) {
+      if (!soundOn) return;
+      try {
+        const ctx = getAC(); if (!ctx) return;
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        g.gain.setValueAtTime(vol, ctx.currentTime + delay);
+        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + delay + dur);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(ctx.currentTime + delay);
+        o.stop(ctx.currentTime + delay + dur);
+      } catch (e) {}
+    }
+    function sfxClick() { tone(760, 0.04, 'sine', 0.045); }
+    function sfxSuccess(great) {
+      if (great) {
+        tone(587.3, 0.08, 'triangle', 0.09, 0);
+        tone(784.0, 0.08, 'triangle', 0.09, 0.07);
+        tone(1046.5, 0.17, 'triangle', 0.10, 0.14);
+      } else {
+        tone(523.3, 0.08, 'triangle', 0.08, 0);
+        tone(659.3, 0.11, 'triangle', 0.08, 0.06);
+      }
+    }
+    function sfxDestroy() {
+      if (!soundOn) return;
+      try {
+        const ctx = getAC(); if (!ctx) return;
+        const t = ctx.currentTime;
+        const o1 = ctx.createOscillator(), g1 = ctx.createGain();
+        o1.type = 'sine';
+        o1.frequency.setValueAtTime(540, t);
+        o1.frequency.exponentialRampToValueAtTime(145, t + 0.16);
+        g1.gain.setValueAtTime(0.11, t);
+        g1.gain.exponentialRampToValueAtTime(0.001, t + 0.17);
+        o1.connect(g1); g1.connect(ctx.destination);
+        o1.start(t); o1.stop(t + 0.18);
+
+        const o2 = ctx.createOscillator(), g2 = ctx.createGain();
+        o2.type = 'triangle';
+        o2.frequency.setValueAtTime(185, t + 0.14);
+        o2.frequency.exponentialRampToValueAtTime(58, t + 0.30);
+        g2.gain.setValueAtTime(0.15, t + 0.14);
+        g2.gain.exponentialRampToValueAtTime(0.001, t + 0.31);
+        o2.connect(g2); g2.connect(ctx.destination);
+        o2.start(t + 0.14); o2.stop(t + 0.32);
+      } catch (e) {}
+    }
+    function sfxFanfare() {
+      tone(659.25, 0.09, 'triangle', 0.09, 0.00);
+      tone(783.99, 0.09, 'triangle', 0.09, 0.08);
+      tone(987.77, 0.09, 'triangle', 0.09, 0.16);
+      tone(1318.5, 0.28, 'triangle', 0.11, 0.24);
+    }
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('btnSound').textContent = soundOn ? '🔊 사운드 ON' : '🔇 사운드 OFF';
+      if (soundOn) sfxClick();
+    }
+
+    // ==================== TOAST ====================
+    let toastT = null;
+    function showToast(title, msg) {
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastMsg').textContent = msg;
+      document.getElementById('toastWin').classList.add('show');
+      clearTimeout(toastT);
+      toastT = setTimeout(hideToast, 3200);
+    }
+    function hideToast() { document.getElementById('toastWin').classList.remove('show'); }
+
+    // ==================== PIXEL SVG FALLBACKS BY CATEGORY ====================
+    function categorySvg(cat) {
+      const svgs = {
+        '무기': `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="11" y="2" width="3" height="3" fill="#CBD5E1"/><rect x="9" y="4" width="3" height="3" fill="#94A3B8"/><rect x="7" y="6" width="3" height="3" fill="#E2E8F0"/><rect x="5" y="8" width="3" height="3" fill="#94A3B8"/><rect x="3" y="9" width="2" height="2" fill="#F59E0B"/><rect x="5" y="11" width="2" height="2" fill="#F59E0B"/><rect x="2" y="12" width="2" height="2" fill="#78350F"/></svg>`,
+        '방패': `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="2" width="10" height="2" fill="#64748B"/><rect x="2" y="4" width="12" height="6" fill="#94A3B8"/><rect x="3" y="10" width="10" height="2" fill="#64748B"/><rect x="5" y="12" width="6" height="2" fill="#475569"/><rect x="7" y="5" width="2" height="5" fill="#F7E396"/><rect x="5" y="6" width="6" height="2" fill="#F7E396"/></svg>`,
+        '방어구': `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="4" y="2" width="8" height="2" fill="#588BC9"/><rect x="2" y="4" width="12" height="4" fill="#7CADE5"/><rect x="4" y="8" width="8" height="6" fill="#588BC9"/><rect x="6" y="4" width="4" height="2" fill="#E2E8F0"/><rect x="6" y="9" width="4" height="3" fill="#9DC3EB"/></svg>`,
+        '반지': `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="2" width="4" height="3" fill="#60A5FA"/><rect x="5" y="5" width="6" height="2" fill="#F59E0B"/><rect x="3" y="7" width="2" height="5" fill="#FBBF24"/><rect x="11" y="7" width="2" height="5" fill="#FBBF24"/><rect x="5" y="12" width="6" height="2" fill="#F59E0B"/></svg>`,
+        '목걸이': `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="4" y="2" width="2" height="4" fill="#FBBF24"/><rect x="10" y="2" width="2" height="4" fill="#FBBF24"/><rect x="5" y="6" width="6" height="2" fill="#F59E0B"/><rect x="6" y="8" width="4" height="5" fill="#F43F5E"/><rect x="7" y="9" width="2" height="2" fill="#FDA4AF"/></svg>`
+      };
+      return svgs[cat] || svgs['방패'];
+    }
+
+    // ==================== DATA ====================
+    const STORAGE_KEY = 'elansia_mobile_pull_tool_20261230';
+    const DIA_KRW = 13.75; // 1💎 = 13.75원
+
+    const REAL_ITEMS = [
+      { id: 'ganish-gun', name: '가니쉬 군청', grade: '희귀', category: '방어구', currency: 'galid', price: 0, startLv: 1, targetLv: 5 },
+      { id: 'ganish-yeon', name: '가니쉬 연청', grade: '영웅', category: '방어구', currency: 'galid', price: 0, startLv: 1, targetLv: 5 },
+      { id: 'goblin-shield', name: '고블린의 방패', grade: '희귀', category: '방패', currency: 'galid', price: 0, startLv: 1, targetLv: 5 },
+      { id: 'feather-helm', name: '깃털 투구', grade: '고급', category: '방어구', currency: 'galid', price: 0, startLv: 1, targetLv: 5 },
+      { id: 'danium-ring', name: '다니움 링', grade: '영웅', category: '반지', currency: 'dia', price: 200, startLv: 1, targetLv: 6 },
+      { id: 'dev-greatsword', name: '데브 대검', grade: '영웅', category: '무기', currency: 'galid', price: 0, startLv: 1, targetLv: 7 },
+      { id: 'ruby-necklace', name: '루비 네클리스', grade: '영웅', category: '목걸이', currency: 'dia', price: 200, startLv: 1, targetLv: 6 },
+      { id: 'biscul-shield', name: '비스컬의 실드', grade: '영웅', category: '방패', currency: 'galid', price: 0, startLv: 1, targetLv: 5 },
+      { id: 'sed-sword', name: '세드 검', grade: '희귀', category: '무기', currency: 'galid', price: 0, startLv: 1, targetLv: 7 },
+      { id: 'os-sword', name: '오스 검', grade: '희귀', category: '무기', currency: 'galid', price: 0, startLv: 1, targetLv: 7 },
+      { id: 'jawol-armor', name: '자월 갑옷', grade: '영웅', category: '방어구', currency: 'galid', price: 0, startLv: 1, targetLv: 5 },
+      { id: 'tessarat-ring', name: '테사랏트 링', grade: '전설', category: '반지', currency: 'dia', price: 200, startLv: 1, targetLv: 6 },
+      { id: 'tourmaline-ring', name: '투어마린 링', grade: '희귀', category: '반지', currency: 'dia', price: 200, startLv: 1, targetLv: 6 },
+      { id: 'skull-shield', name: '해골의 실드', grade: '영웅', category: '방패', currency: 'galid', price: 0, startLv: 1, targetLv: 5 }
+    ];
+
+    function makeStages() {
+      const rates = [100, 100, 66, 50, 40, 33, 30, 30, 25, 15, 10, 10];
+      return rates.map((r, i) => ({ success: r, failAction: i < 2 ? 'maintain' : 'destroy', fee: 0 }));
+    }
+
+    const DEFAULT_PACKAGES = [
+      { name: '스타터 소환 패키지', price: 5500, tickets: 15, limit: 1 },
+      { name: '월간 소환 패키지', price: 99000, tickets: 110, limit: 2 },
+      { name: '주간 소환 패키지', price: 55000, tickets: 55, limit: 4 },
+      { name: '상시 소환 패키지', price: 55000, tickets: 50, limit: 999 }
+    ];
+
+    // 53 REAL PETS mapped directly to ./assets/pets/pet_1_kngR.webp ~ pet_53_kngR.webp
+    const PET_53 = [
+      { id: 1, name: '사신', grade: '전설', stats: '경험치 +30%, 보스공격력 +14.5, PvE 방관 +7, 명중 +8' },
+      { id: 2, name: '드라큘라', grade: '전설', stats: '경험치 +30%, 일반방어 +5.5, 스킬방어 +16, 치명저항 +9%' },
+      { id: 3, name: '아누비스', grade: '전설', stats: '경험치 +30%, PvP 방관 +10, PvP 치명타 +19%, 명중 +8' },
+      { id: 4, name: '이프리트', grade: '전설', stats: '경험치 +30%, 방어관통 +4, 치명타 +8%, 추가타 +6%' },
+      { id: 5, name: '발키리', grade: '전설', stats: '경험치 +30%, 공격력 +13, 공격속도 +8%, 회피 +7' },
+      { id: 6, name: '피닉스', grade: '전설', stats: '경험치 +30%, 보스공격력 +14, HP +600, 치명타 +7%' },
+      { id: 7, name: '유익인', grade: '영웅', stats: '경험치 +20%, 공격력 +8, 명중 +6, 회피 +5' },
+      { id: 8, name: '유익인 블랙', grade: '영웅', stats: '경험치 +20%, PvP 공격력 +10, 방어관통 +3' },
+      { id: 9, name: '불의 정령', grade: '영웅', stats: '경험치 +20%, 공격력 +9, 치명타 +6%' },
+      { id: 10, name: '물의 정령', grade: '영웅', stats: '경험치 +20%, 스킬방어 +10, MP회복 +8' },
+      { id: 11, name: '공기의 정령', grade: '영웅', stats: '경험치 +20%, 공격속도 +6%, 이동속도 +5%' },
+      { id: 12, name: '땅의 정령', grade: '영웅', stats: '경험치 +20%, 일반방어 +4.5, HP +350' },
+      { id: 13, name: '빛의 정령', grade: '영웅', stats: '경험치 +20%, 보스공격력 +9, 명중 +6' },
+      { id: 14, name: '어둠의 정령', grade: '영웅', stats: '경험치 +20%, 방어관통 +3.5, 추가타 +4%' },
+      { id: 15, name: '서큐버스', grade: '영웅', stats: '경험치 +20%, 치명타 +7%, 회피 +6' },
+      { id: 16, name: '인큐버스', grade: '영웅', stats: '경험치 +20%, PvP 치명타 +9%, 명중 +6' },
+      { id: 17, name: '리치', grade: '영웅', stats: '경험치 +20%, 스킬공격력 +10, 방어관통 +3' },
+      { id: 18, name: '그리폰 새끼', grade: '영웅', stats: '경험치 +20%, 보스공격력 +8, 공격속도 +5%' },
+      { id: 19, name: '팬덕', grade: '희귀', stats: '경험치 +12%, 공격력 +5, 명중 +4' },
+      { id: 20, name: '검은고양이', grade: '희귀', stats: '경험치 +12%, 치명타 +4%, 회피 +4' },
+      { id: 21, name: '사막여우', grade: '희귀', stats: '경험치 +12%, 이동속도 +4%, 회피 +4' },
+      { id: 22, name: '클로버', grade: '희귀', stats: '경험치 +15%, 드랍률 +3%' },
+      { id: 23, name: '레디벅', grade: '희귀', stats: '경험치 +12%, 방어력 +3, HP +180' },
+      { id: 24, name: '메카원숭이', grade: '희귀', stats: '경험치 +12%, 보스공격력 +6, 명중 +3' },
+      { id: 25, name: '실버고렘', grade: '희귀', stats: '경험치 +12%, 일반방어 +3.5, 스킬방어 +6' },
+      { id: 26, name: '허니비', grade: '희귀', stats: '경험치 +12%, 공격속도 +4%, 명중 +3' },
+      { id: 27, name: '눈사람', grade: '희귀', stats: '경험치 +12%, 스킬방어 +6, HP +200' },
+      { id: 28, name: '호박유령', grade: '희귀', stats: '경험치 +12%, 추가타 +3%, 회피 +3' },
+      { id: 29, name: '코볼트', grade: '희귀', stats: '경험치 +12%, 공격력 +5, 방어관통 +1.5' },
+      { id: 30, name: '고블린', grade: '희귀', stats: '경험치 +12%, 드랍률 +2%, 명중 +4' },
+      { id: 31, name: '슬라임디', grade: '고급', stats: '경험치 +7%, HP +120, 방어력 +2' },
+      { id: 32, name: '고양이', grade: '고급', stats: '경험치 +7%, 회피 +3, 치명타 +2%' },
+      { id: 33, name: '두더지', grade: '고급', stats: '경험치 +7%, 명중 +3, 방어관통 +1' },
+      { id: 34, name: '원숭이', grade: '고급', stats: '경험치 +7%, 공격속도 +2%, 명중 +2' },
+      { id: 35, name: '포푸', grade: '고급', stats: '경험치 +7%, 공격력 +3, HP +80' },
+      { id: 36, name: '아기곰', grade: '고급', stats: '경험치 +7%, HP +150, 일반방어 +2' },
+      { id: 37, name: '펭귄', grade: '고급', stats: '경험치 +7%, 스킬방어 +4, 이동속도 +2%' },
+      { id: 38, name: '부엉이', grade: '고급', stats: '경험치 +7%, 명중 +4, 회피 +2' },
+      { id: 39, name: '박쥐', grade: '고급', stats: '경험치 +7%, 회피 +3, 공격속도 +2%' },
+      { id: 40, name: '거북이', grade: '고급', stats: '경험치 +7%, 일반방어 +3, HP +100' },
+      { id: 41, name: '개구리', grade: '고급', stats: '경험치 +7%, 이동속도 +3%, 회피 +2' },
+      { id: 42, name: '다람쥐', grade: '고급', stats: '경험치 +7%, 공격속도 +3%, 치명타 +1%' },
+      { id: 43, name: '슬라임', grade: '일반', stats: '경험치 +3%, HP +50' },
+      { id: 44, name: '흰쥐', grade: '일반', stats: '경험치 +3%, 회피 +1' },
+      { id: 45, name: '토끼', grade: '일반', stats: '경험치 +3%, 이동속도 +2%' },
+      { id: 46, name: '돼지', grade: '일반', stats: '경험치 +3%, HP +60' },
+      { id: 47, name: '오리', grade: '일반', stats: '경험치 +3%, 방어력 +1' },
+      { id: 48, name: '병아리', grade: '일반', stats: '경험치 +3%, 명중 +1' },
+      { id: 49, name: '강아지', grade: '일반', stats: '경험치 +3%, 공격력 +1' },
+      { id: 50, name: '송아지', grade: '일반', stats: '경험치 +3%, HP +70' },
+      { id: 51, name: '아기양', grade: '일반', stats: '경험치 +3%, 스킬방어 +2' },
+      { id: 52, name: '달팽이', grade: '일반', stats: '경험치 +3%, 일반방어 +1' },
+      { id: 53, name: '애벌레', grade: '일반', stats: '경험치 +3%, 회피 +1' }
+    ];
+
+    const MOUNT_DB = [
+      { id: 1, name: '신록 숫양', grade: '전설', stats: '이동속도 +45%, 방어력 +8, HP +400' },
+      { id: 2, name: '월광 표범', grade: '전설', stats: '이동속도 +45%, 공격속도 +10%, 치명타 +7%' },
+      { id: 3, name: '청염 군마', grade: '전설', stats: '이동속도 +45%, 공격력 +11, 방어관통 +4' },
+      { id: 4, name: '흑요석 늑대', grade: '전설', stats: '이동속도 +45%, PvP 공격력 +12, 추가타 +5%' },
+      { id: 5, name: '황금 그리폰', grade: '전설', stats: '이동속도 +45%, 보스공격력 +12, 올스탯 +5' },
+      { id: 6, name: '백마', grade: '영웅', stats: '이동속도 +35%, 방어력 +5, HP +250' },
+      { id: 7, name: '흑마', grade: '영웅', stats: '이동속도 +35%, 공격력 +7, 명중 +5' },
+      { id: 8, name: '은빛 늑대', grade: '영웅', stats: '이동속도 +35%, 공격속도 +6%, 치명타 +4%' },
+      { id: 9, name: '사막 낙타', grade: '영웅', stats: '이동속도 +35%, 무게 +300, 스킬방어 +6' },
+      { id: 10, name: '붉은 멧돼지', grade: '영웅', stats: '이동속도 +35%, 보스공격력 +7, HP +200' },
+      { id: 11, name: '갈색 말', grade: '희귀', stats: '이동속도 +25%, HP +120' },
+      { id: 12, name: '회색 늑대', grade: '희귀', stats: '이동속도 +25%, 공격력 +4' },
+      { id: 13, name: '산양', grade: '희귀', stats: '이동속도 +25%, 방어력 +3' },
+      { id: 14, name: '멧돼지', grade: '희귀', stats: '이동속도 +25%, 명중 +3' },
+      { id: 15, name: '조랑말', grade: '고급', stats: '이동속도 +18%, 무게 +100' },
+      { id: 16, name: '당나귀', grade: '고급', stats: '이동속도 +18%, 무게 +150' },
+      { id: 17, name: '젖소', grade: '고급', stats: '이동속도 +18%, HP +80' },
+      { id: 18, name: '양', grade: '고급', stats: '이동속도 +18%, 회피 +2' },
+      { id: 19, name: '네모 다라이', grade: '일반', stats: '이동속도 +10%, 무게 +50' },
+      { id: 20, name: '둥근 다라이', grade: '일반', stats: '이동속도 +10%, 회피 +1' }
+    ];
+
+    const RATES = { '전설': 0.00015, '영웅': 0.002, '희귀': 0.021, '고급': 0.23, '일반': 0.74685 };
+
+    // ==================== STATE ====================
+    let state = {
+      cur: {
+        id: 'goblin-shield', name: '고블린의 방패', grade: '희귀', category: '방패',
+        currency: 'galid', price: 0, startLv: 1, targetLv: 5, curLv: 1,
+        normScroll: 0, blessScroll: 0, locked: false, customImg: ''
+      },
+      stages: makeStages(),
+      blessedJumpPct: 33,
+      scrollMode: 'normal',
+      lockScroll: false,
+      lockedNorm: 0,
+      lockedBless: 0,
+      pityMax: 1200,
+      dia100: 1375,
+      packages: JSON.parse(JSON.stringify(DEFAULT_PACKAGES))
+    };
+
+    let sim = {
+      destroyed: false, justDestroyed: false, tries: 0, succ: 0, breaks: 0,
+      itemsUsed: 1, scrollsUsed: 0, totalCost: 0, maxLv: 1, logs: []
+    };
+    let autoTimer = null;
+
+    let gacha = {
+      mode: 'pet', speedMs: 75, pulls: 0, pity: 0,
+      counts: { '전설': 0, '영웅': 0, '희귀': 0, '고급': 0, '일반': 0 },
+      lastBatch: [], running: false, timer: null
+    };
+
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = Object.assign(state, parsed);
+        }
+      } catch (e) {}
+    }
+
+    // ==================== TABS ====================
+    const TAB_TITLES = { enhancer: '🔨 가상강화', gacha: '🐾 펫·탈것 뽑기', config: '⚙️ 1~12강 설정' };
+    function switchTab(t) {
+      sfxClick();
+      document.getElementById('winTitle').textContent = TAB_TITLES[t];
+      ['enhancer', 'gacha', 'config'].forEach(id => {
+        document.getElementById('view-' + id).style.display = id === t ? 'flex' : 'none';
+        const tb = document.getElementById('tab-' + id);
+        const mb = document.getElementById('mob-' + id);
+        if (tb) tb.classList.toggle('active', id === t);
+        if (mb) mb.classList.toggle('active', id === t);
+      });
+      if (t === 'enhancer') renderEnhancer();
+      if (t === 'gacha') renderGacha();
+      if (t === 'config') renderConfig();
+    }
+
+    // ==================== ITEM IMAGE UPLOAD ====================
+    function triggerItemUpload() {
+      sfxClick();
+      document.getElementById('itemFileInp').click();
+    }
+    function handleItemUpload(e) {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        state.cur.customImg = r.result;
+        saveState();
+        renderEnhancer();
+        showToast('이미지 적용', '아이템 이미지가 변경되었습니다.');
+      };
+      r.readAsDataURL(f);
+      e.target.value = '';
+    }
+
+    // ==================== PRESET MODAL ====================
+    function openPresetModal() {
+      sfxClick();
+      document.getElementById('presetSearch').value = '';
+      renderPresetModalList();
+      document.getElementById('presetModal').classList.add('open');
+    }
+    function closePresetModal() {
+      sfxClick();
+      document.getElementById('presetModal').classList.remove('open');
+    }
+    function renderPresetModalList() {
+      const q = (document.getElementById('presetSearch').value || '').trim().toLowerCase();
+      const sorted = [...REAL_ITEMS].sort((a, b) => a.name.localeCompare(b.name, 'ko'))
+        .filter(it => !q || it.name.toLowerCase().includes(q) || it.category.includes(q));
+      document.getElementById('presetModalList').innerHTML = sorted.map(it => {
+        const pTxt = it.price > 0 ? fmtCost(it.price, it.currency) : (it.currency === 'dia' ? '💎 0' : '🪙 0만 갈리드');
+        return `
+          <div class="preset-row" onclick="selectPreset('${it.id}')">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="grade-badge g-${it.grade}">${it.grade}</span>
+              <strong>${it.name}</strong>
+              <span style="font-size:11px; color:var(--inkSecondary);">${it.category}</span>
+            </div>
+            <span class="num" style="font-size:12px; color:var(--skyDeep);">${pTxt}</span>
+          </div>
+        `;
+      }).join('');
+    }
+    function selectPreset(id) {
+      const found = REAL_ITEMS.find(x => x.id === id);
+      if (!found) return;
+      state.cur = {
+        ...JSON.parse(JSON.stringify(found)),
+        curLv: found.startLv,
+        locked: false,
+        customImg: '',
+        normScroll: state.lockScroll ? state.lockedNorm : 0,
+        blessScroll: state.lockScroll ? state.lockedBless : 0
+      };
+      closePresetModal();
+      saveState();
+      resetEnhancer();
+    }
+
+    // ==================== ENHANCER ENGINE ====================
+    function fmtCost(val, curr, withKrw = false) {
+      const n = Math.round(val || 0);
+      if (curr === 'krw') return `💵 ${n.toLocaleString()}원`;
+      if (curr === 'dia') {
+        const krw = Math.round((val || 0) * DIA_KRW);
+        return withKrw ? `💎 ${n.toLocaleString()} (약 ${krw.toLocaleString()}원)` : `💎 ${n.toLocaleString()}`;
+      }
+      return `🪙 ${n.toLocaleString()}만 갈리드`;
+    }
+
+    function stepProbs(lv, isBlessed) {
+      const st = state.stages[Math.min(11, Math.max(0, lv))];
+      const pS = Math.min(1, Math.max(0, st.success / 100));
+      const pF = 1 - pS;
+      let p1 = pS, p2 = 0;
+      if (isBlessed && lv < 11) {
+        const j = Math.min(1, Math.max(0, state.blessedJumpPct / 100));
+        p2 = pS * j;
+        p1 = pS * (1 - j);
+      }
+      return {
+        p1, p2,
+        pm: st.failAction === 'maintain' ? pF : 0,
+        pdn: st.failAction === 'down' ? pF : 0,
+        pbr: st.failAction === 'destroy' ? pF : 0,
+        fee: st.fee || 0
+      };
+    }
+
+    function markovEV(startLv, targetLv, it, isBlessed) {
+      if (startLv >= targetLv) return { items: 1, scrolls: 0, cost: it.price || 0 };
+      const scPrice = isBlessed ? (it.blessScroll || 0) : (it.normScroll || 0);
+      const itPrice = it.price || 0;
+      let Ei = new Array(13).fill(0), Es = new Array(13).fill(0), Ec = new Array(13).fill(0);
+      for (let k = 0; k < 500; k++) {
+        let ni = Ei.slice(), ns = Es.slice(), nc = Ec.slice();
+        for (let lv = targetLv - 1; lv >= 0; lv--) {
+          const pr = stepProbs(lv, isBlessed);
+          const den = 1 - pr.pm;
+          if (den <= 1e-9) continue;
+          const l1 = Math.min(targetLv, lv + 1), l2 = Math.min(targetLv, lv + 2), ld = Math.max(0, lv - 1);
+          ni[lv] = (pr.p1 * Ei[l1] + pr.p2 * Ei[l2] + pr.pdn * Ei[ld] + pr.pbr * (1 + Ei[startLv])) / den;
+          ns[lv] = (1 + pr.p1 * Es[l1] + pr.p2 * Es[l2] + pr.pdn * Es[ld] + pr.pbr * Es[startLv]) / den;
+          nc[lv] = ((scPrice + pr.fee) + pr.p1 * Ec[l1] + pr.p2 * Ec[l2] + pr.pdn * Ec[ld] + pr.pbr * (itPrice + Ec[startLv])) / den;
+        }
+        Ei = ni; Es = ns; Ec = nc;
+      }
+      return { items: 1 + Ei[startLv], scrolls: Es[startLv], cost: itPrice + Ec[startLv] };
+    }
+
+    function triggerShowcaseAnim(cls) {
+      const el = document.getElementById('showcaseCard');
+      el.classList.remove('anim-success', 'anim-destroy');
+      void el.offsetWidth;
+      el.classList.add(cls);
+    }
+
+    function renderEnhancer() {
+      const it = state.cur;
+      if (state.lockScroll) {
+        it.normScroll = state.lockedNorm;
+        it.blessScroll = state.lockedBless;
+      }
+      const curLv = sim.destroyed ? it.startLv : (it.curLv ?? it.startLv);
+
+      // Showcase Card
+      const sc = document.getElementById('showcaseCard');
+      sc.className = `showcase-card glow-${it.grade}`;
+
+      const frame = document.getElementById('itemFrame');
+      const imgSrc = it.customImg ? it.customImg : `./assets/items/${it.id}.png`;
+      frame.innerHTML = `<img src="${imgSrc}" alt="${it.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div style="display:none;">${categorySvg(it.category)}</div>`;
+
+      const gEl = document.getElementById('scGrade');
+      gEl.className = `grade-badge g-${it.grade}`;
+      gEl.textContent = it.grade;
+      document.getElementById('scCat').textContent = it.category;
+      document.getElementById('scLockBadge').textContent = it.locked ? '🔒 잠금됨' : '';
+
+      const lvEl = document.getElementById('scLv');
+      lvEl.textContent = sim.destroyed ? '파괴' : `+${curLv}`;
+      lvEl.style.color = sim.destroyed ? '#C2185B' : 'var(--skyDeep)';
+      document.getElementById('scName').textContent = (it.name && it.name.trim()) ? it.name.trim() : '아이템';
+      document.getElementById('scPriceBadge').textContent = fmtCost(it.price, it.currency);
+
+      const diaKrw = document.getElementById('scDiaKrw');
+      if (it.currency === 'dia' && it.price > 0) {
+        diaKrw.style.display = 'inline';
+        diaKrw.textContent = `약 💵 ${Math.round(it.price * DIA_KRW).toLocaleString()}원`;
+      } else {
+        diaKrw.style.display = 'none';
+      }
+      document.getElementById('btnLock').textContent = it.locked ? '🔓 잠금 해제' : '🔒 잠금';
+
+      // Probability Bar
+      const isB = state.scrollMode === 'blessed';
+      if (curLv >= 12) {
+        document.getElementById('probHeadline').textContent = 'MAX (+12)';
+        document.getElementById('progFill1').style.width = '100%';
+        document.getElementById('progFill2').style.width = '0%';
+        document.getElementById('probBreakdown').textContent = '최대 강화 단계에 도달했습니다.';
+      } else {
+        const pr = stepProbs(curLv, isB);
+        const tot = (pr.p1 + pr.p2) * 100;
+        document.getElementById('probHeadline').textContent = `${tot.toFixed(1)}%`;
+        document.getElementById('progFill1').style.width = `${(pr.p1 * 100).toFixed(1)}%`;
+        document.getElementById('progFill2').style.width = `${(pr.p2 * 100).toFixed(1)}%`;
+        const fTxt = pr.pbr > 0 ? `파괴 ${(pr.pbr * 100).toFixed(1)}%` : pr.pdn > 0 ? `하락 ${(pr.pdn * 100).toFixed(1)}%` : `유지 ${(pr.pm * 100).toFixed(1)}%`;
+        document.getElementById('probBreakdown').textContent = isB && curLv < 11
+          ? `+1단계 확률 ${(pr.p1 * 100).toFixed(1)}%  |  +2단계 확률 ${(pr.p2 * 100).toFixed(1)}%  |  ${fTxt}`
+          : `+1단계 성공 ${(pr.p1 * 100).toFixed(1)}%  |  ${fTxt}`;
+      }
+
+      // Action Buttons
+      const btnAuto = document.getElementById('btnEnhAuto');
+      btnAuto.textContent = autoTimer ? '⏹ 중지' : `🎯 목표(+${it.targetLv})까지 강화`;
+      btnAuto.className = autoTimer ? 'btn btn-pink' : 'btn btn-butter';
+
+      // KPI Cards
+      document.getElementById('kpiTries').textContent = `${sim.tries} / ${sim.succ} / ${sim.breaks}`;
+      document.getElementById('kpiMaxLv').textContent = `최고 +${sim.maxLv}강`;
+      document.getElementById('kpiUsed').textContent = `${sim.itemsUsed}개 / ${sim.scrollsUsed}장`;
+      document.getElementById('kpiScrollMode').textContent = isB ? '축복 강화서' : '일반 강화서';
+      document.getElementById('kpiCost').textContent = fmtCost(sim.totalCost, it.currency);
+      document.getElementById('kpiCostSub').textContent = it.currency === 'dia'
+        ? `약 💵 ${Math.round(sim.totalCost * DIA_KRW).toLocaleString()}원`
+        : `+${it.startLv} → +${it.targetLv}`;
+
+      const ev = markovEV(it.startLv, it.targetLv, it, isB);
+      document.getElementById('kpiEvItems').textContent = `${ev.items.toFixed(2)}개`;
+      document.getElementById('kpiEvCost').textContent = fmtCost(ev.cost, it.currency, it.currency === 'dia');
+
+      // Lower Inputs
+      if (document.activeElement !== document.getElementById('inpName')) document.getElementById('inpName').value = it.name || '';
+      document.getElementById('inpGrade').value = it.grade;
+      document.getElementById('inpCat').value = it.category;
+      if (document.activeElement !== document.getElementById('inpPrice')) document.getElementById('inpPrice').value = it.price || 0;
+      document.getElementById('inpCurr').value = it.currency || 'galid';
+      document.getElementById('inpStart').value = it.startLv;
+      document.getElementById('inpTarget').value = it.targetLv;
+      if (document.activeElement !== document.getElementById('inpNormScroll')) document.getElementById('inpNormScroll').value = it.normScroll || 0;
+      if (document.activeElement !== document.getElementById('inpBlessScroll')) document.getElementById('inpBlessScroll').value = it.blessScroll || 0;
+      document.getElementById('chkLockScroll').checked = !!state.lockScroll;
+
+      document.getElementById('btnScrollNorm').className = state.scrollMode === 'normal' ? 'btn btn-sky' : 'btn';
+      document.getElementById('btnScrollBless').className = state.scrollMode === 'blessed' ? 'btn btn-lilac' : 'btn';
+
+      if (sim.logs.length > 0) document.getElementById('logBody').innerHTML = sim.logs.join('');
+    }
+
+    function setCurField(k, v) { state.cur[k] = v; saveState(); renderEnhancer(); }
+    function setCurNum(k, v) {
+      const n = Math.max(0, Number(v) || 0);
+      state.cur[k] = n;
+      if (state.lockScroll && k === 'normScroll') state.lockedNorm = n;
+      if (state.lockScroll && k === 'blessScroll') state.lockedBless = n;
+      saveState(); renderEnhancer();
+    }
+    function adjStart(d) { setStartLv(state.cur.startLv + d); }
+    function setStartLv(v) {
+      state.cur.startLv = Math.min(11, Math.max(0, parseInt(v, 10) || 0));
+      if (state.cur.targetLv <= state.cur.startLv) state.cur.targetLv = Math.min(12, state.cur.startLv + 1);
+      state.cur.curLv = state.cur.startLv; sim.destroyed = false; sim.justDestroyed = false;
+      saveState(); renderEnhancer();
+    }
+    function adjTarget(d) { setTargetLv(state.cur.targetLv + d); }
+    function setTargetLv(v) {
+      state.cur.targetLv = Math.min(12, Math.max(state.cur.startLv + 1, parseInt(v, 10) || 5));
+      saveState(); renderEnhancer();
+    }
+    function toggleLockScroll(chk) {
+      sfxClick(); state.lockScroll = !!chk;
+      if (chk) {
+        state.lockedNorm = Number(state.cur.normScroll) || 0;
+        state.lockedBless = Number(state.cur.blessScroll) || 0;
+      }
+      saveState(); renderEnhancer();
+    }
+    function setScrollMode(m) { sfxClick(); state.scrollMode = m; saveState(); renderEnhancer(); }
+    function toggleLock() { sfxClick(); state.cur.locked = !state.cur.locked; saveState(); renderEnhancer(); }
+
+    function onClickEnhance1() {
+      if (sim.justDestroyed) { sim.logs = []; sim.justDestroyed = false; }
+      doEnhance(false);
+    }
+
+    function doEnhance(silent) {
+      const it = state.cur;
+      if (it.locked) { if (!silent) showToast('잠금 상태', '잠금을 해제한 뒤 강화하세요.'); return false; }
+      if (sim.destroyed) {
+        sim.destroyed = false; it.curLv = it.startLv;
+        sim.itemsUsed += 1; sim.totalCost += (it.price || 0);
+      }
+      const from = it.curLv ?? it.startLv;
+      if (from >= 12) return false;
+
+      const isB = state.scrollMode === 'blessed';
+      const pr = stepProbs(from, isB);
+      const scCost = isB ? (it.blessScroll || 0) : (it.normScroll || 0);
+      sim.tries += 1; sim.scrollsUsed += 1; sim.totalCost += scCost + pr.fee;
+
+      const time = new Date().toTimeString().slice(0, 8);
+      const tag = isB ? '[축복]' : '[일반]';
+      const r = Math.random();
+
+      if (r < pr.p2) {
+        it.curLv = Math.min(12, from + 2); sim.succ += 1; sim.justDestroyed = false;
+        if (it.curLv > sim.maxLv) sim.maxLv = it.curLv;
+        if (!silent) { sfxSuccess(true); triggerShowcaseAnim('anim-success'); }
+        sim.logs.unshift(`<div style="color:#7C3AED; font-weight:700;">[${time}] ✨ 대성공 ${tag} +${from} → +${it.curLv}</div>`);
+      } else if (r < pr.p2 + pr.p1) {
+        it.curLv = Math.min(12, from + 1); sim.succ += 1; sim.justDestroyed = false;
+        if (it.curLv > sim.maxLv) sim.maxLv = it.curLv;
+        if (!silent) { sfxSuccess(false); triggerShowcaseAnim('anim-success'); }
+        sim.logs.unshift(`<div style="color:#1D4ED8; font-weight:700;">[${time}] 성공 ${tag} +${from} → +${it.curLv}</div>`);
+      } else if (r < pr.p2 + pr.p1 + pr.pm) {
+        sim.justDestroyed = false;
+        if (!silent) sfxClick();
+        sim.logs.unshift(`<div style="color:var(--inkSecondary);">[${time}] 유지 ${tag} +${from}</div>`);
+      } else if (r < pr.p2 + pr.p1 + pr.pm + pr.pdn) {
+        it.curLv = Math.max(0, from - 1); sim.justDestroyed = false;
+        if (!silent) { sfxDestroy(); triggerShowcaseAnim('anim-destroy'); }
+        sim.logs.unshift(`<div style="color:#B45309; font-weight:700;">[${time}] 하락 ${tag} +${from} → +${it.curLv}</div>`);
+      } else {
+        sim.destroyed = true; sim.justDestroyed = true; sim.breaks += 1;
+        if (!silent) { sfxDestroy(); triggerShowcaseAnim('anim-destroy'); }
+        sim.logs.unshift(`<div class="log-destroy-row"><span>[${time}]</span><span class="destroy-badge">${sim.breaks}번째 파괴됨</span><span>${tag} +${from} → +${from + 1}</span></div>`);
+      }
+
+      if (sim.logs.length > 80) sim.logs.pop();
+      saveState(); renderEnhancer();
+      return true;
+    }
+
+    function toggleAutoEnhance() {
+      if (autoTimer) { clearInterval(autoTimer); autoTimer = null; renderEnhancer(); return; }
+      const it = state.cur;
+      if (it.locked) { showToast('잠금 상태', '잠금을 해제한 뒤 강화하세요.'); return; }
+      if (!sim.destroyed && (it.curLv ?? it.startLv) >= it.targetLv) it.curLv = it.startLv;
+      sfxClick();
+      autoTimer = setInterval(() => {
+        doEnhance(true);
+        tone(460 + (state.cur.curLv ?? 1) * 44, 0.04, 'triangle', 0.04);
+        if (!sim.destroyed && (state.cur.curLv ?? 0) >= state.cur.targetLv) {
+          clearInterval(autoTimer); autoTimer = null;
+          sfxFanfare();
+          triggerShowcaseAnim('anim-success');
+          showToast('목표 도달 🎉', `+${state.cur.curLv}강 달성 (${sim.itemsUsed}개 소모)`);
+          renderEnhancer();
+        }
+      }, 85);
+      renderEnhancer();
+    }
+
+    function resetEnhancer() {
+      if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+      const it = state.cur;
+      it.curLv = it.startLv;
+      sim = {
+        destroyed: false, justDestroyed: false, tries: 0, succ: 0, breaks: 0,
+        itemsUsed: 1, scrollsUsed: 0, totalCost: it.price || 0, maxLv: it.startLv, logs: []
+      };
+      document.getElementById('logBody').innerHTML = '<div style="color:var(--inkSecondary);">강화 버튼을 눌러 시작하세요.</div>';
+      saveState(); renderEnhancer();
+    }
+
+    function clearLog() {
+      sim.logs = []; sim.justDestroyed = false;
+      document.getElementById('logBody').innerHTML = '<div style="color:var(--inkSecondary);">로그를 비웠습니다.</div>';
+    }
+
+    // ==================== TAB 2: GACHA (53 REAL PETS) ====================
+    function openPityNotice() { sfxClick(); document.getElementById('pityModal').classList.add('open'); }
+    function closePityNotice() { sfxClick(); document.getElementById('pityModal').classList.remove('open'); }
+
+    function getPityMax() { return Math.max(100, parseInt(state.pityMax, 10) || 1200); }
+    function setPityMax(v) { state.pityMax = Math.max(100, parseInt(v, 10) || 1200); saveState(); renderGacha(); }
+    function setDia100(v) { state.dia100 = Math.max(100, Number(v) || 1375); saveState(); renderGacha(); }
+
+    function calcPkgCost(pulls) {
+      let left = Math.max(0, Math.ceil(pulls)), cost = 0, parts = [];
+      const sorted = [...state.packages].filter(x => x.tickets > 0).sort((a, b) => (a.price / a.tickets) - (b.price / b.tickets));
+      for (const pk of sorted) {
+        if (left <= 0) break;
+        const buy = Math.min(pk.limit, Math.ceil(left / pk.tickets));
+        if (buy > 0) { parts.push(`${pk.name} ${buy}개`); cost += buy * pk.price; left -= buy * pk.tickets; }
+      }
+      if (left > 0) { cost += Math.round(left * state.dia100); parts.push(`다이아깡 ${left}회`); }
+      return { cost, parts };
+    }
+
+    function setGachaMode(m) {
+      sfxClick(); gacha.mode = m;
+      document.getElementById('btnModePet').className = m === 'pet' ? 'btn btn-sky' : 'btn';
+      document.getElementById('btnModeMount').className = m === 'mount' ? 'btn btn-sky' : 'btn';
+      renderGacha();
+    }
+    function setSpeed(ms, id) {
+      sfxClick(); gacha.speedMs = ms;
+      ['spd1', 'spd2', 'spd3'].forEach(x => document.getElementById(x).className = x === id ? 'btn btn-sky' : 'btn');
+    }
+
+    function rollOne() {
+      const pool = gacha.mode === 'pet' ? PET_53 : MOUNT_DB;
+      const pMax = getPityMax();
+      gacha.pulls += 1; gacha.pity += 1;
+      let grade = '일반', isPity = false;
+      if (gacha.pity >= pMax) { grade = '전설'; isPity = true; gacha.pity = 0; }
+      else {
+        const r = Math.random();
+        if (r < RATES['전설']) { grade = '전설'; gacha.pity = 0; }
+        else if (r < RATES['전설'] + RATES['영웅']) grade = '영웅';
+        else if (r < RATES['전설'] + RATES['영웅'] + RATES['희귀']) grade = '희귀';
+        else if (r < RATES['전설'] + RATES['영웅'] + RATES['희귀'] + RATES['고급']) grade = '고급';
+      }
+      gacha.counts[grade] += 1;
+      const list = pool.filter(x => x.grade === grade);
+      return { ...(list[Math.floor(Math.random() * list.length)] || pool[pool.length - 1]), isPity };
+    }
+
+    function pullGacha(n, silent = false) {
+      const batch = []; let gotLeg = false;
+      for (let i = 0; i < n; i++) { const r = rollOne(); batch.push(r); if (r.grade === '전설') gotLeg = true; }
+      const ord = { '전설': 5, '영웅': 4, '희귀': 3, '고급': 2, '일반': 1 };
+      gacha.lastBatch = n > 10 ? [...batch].sort((a, b) => ord[b.grade] - ord[a.grade]).slice(0, 10) : batch;
+      if (!silent) { if (gotLeg) sfxFanfare(); else sfxClick(); }
+      renderGacha();
+      const best = [...batch].sort((a, b) => ord[b.grade] - ord[a.grade])[0];
+      if (best) showPetDetail(best);
+      return gotLeg;
+    }
+
+    function togglePullLegendary() {
+      if (gacha.running) { clearInterval(gacha.timer); gacha.running = false; gacha.timer = null; renderGacha(); return; }
+      sfxClick(); gacha.running = true; renderGacha();
+      gacha.timer = setInterval(() => {
+        const gotLeg = pullGacha(10, true);
+        tone(520 + (gacha.pity % 10) * 20, 0.03, 'triangle', 0.03);
+        if (gotLeg) {
+          clearInterval(gacha.timer); gacha.running = false; gacha.timer = null;
+          sfxFanfare();
+          const spent = calcPkgCost(gacha.pulls).cost;
+          showToast('👑 전설 획득!', `${gacha.pulls.toLocaleString()}회 (💵 ${spent.toLocaleString()}원)`);
+          renderGacha();
+        }
+      }, gacha.speedMs);
+    }
+
+    function resetGacha() {
+      if (gacha.running) { clearInterval(gacha.timer); gacha.running = false; gacha.timer = null; }
+      gacha.pulls = 0; gacha.pity = 0; gacha.lastBatch = [];
+      gacha.counts = { '전설': 0, '영웅': 0, '희귀': 0, '고급': 0, '일반': 0 };
+      document.getElementById('gachaDetail').style.display = 'none';
+      renderGacha();
+    }
+
+    function petImgHtml(it, big = false) {
+      const src = gacha.mode === 'pet'
+        ? `./assets/pets/pet_${it.id}_kngR.webp`
+        : `./assets/mounts/mount_${it.id}.webp`;
+      const sizeStyle = big ? 'width:64px; height:64px;' : '';
+      return `
+        <img src="${src}" alt="${it.name}" class="pet-img" style="${sizeStyle}"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
+        <span class="pet-fallback-badge g-${it.grade}">${it.grade}</span>
+      `;
+    }
+
+    function showPetDetail(it) {
+      const box = document.getElementById('gachaDetail');
+      box.style.display = 'flex';
+      box.className = `panel glow-${it.grade}`;
+      document.getElementById('gachaDetailImg').innerHTML = petImgHtml(it, true);
+      const g = document.getElementById('gachaDetailGrade');
+      g.className = `grade-badge g-${it.grade}`;
+      g.textContent = it.isPity ? '천장 전설' : it.grade;
+      document.getElementById('gachaDetailName').textContent = it.name;
+      document.getElementById('gachaDetailStats').textContent = it.stats;
+    }
+
+    function renderGacha() {
+      const pMax = getPityMax(), p100 = state.dia100, p = RATES['전설'];
+      document.getElementById('inpPityMax').value = pMax;
+      document.getElementById('inpDia100').value = p100;
+
+      const avgPulls = (1 - Math.pow(1 - p, pMax)) / p;
+      const pkgAvg = calcPkgCost(avgPulls), pkgMax = calcPkgCost(pMax);
+      const diaAvg = Math.round(avgPulls * p100), diaMax = Math.round(pMax * p100);
+
+      document.getElementById('gEvPkgAvg').textContent = `💵 ${pkgAvg.cost.toLocaleString()}원`;
+      document.getElementById('gEvPkgAvgSub').textContent = `평균 ${avgPulls.toFixed(1)}회 (천장 ${pMax.toLocaleString()}회 포함)`;
+      document.getElementById('gEvPkgMax').textContent = `💵 ${pkgMax.cost.toLocaleString()}원`;
+      document.getElementById('gEvPkgMaxSub').textContent = `${pMax.toLocaleString()}회 패키지 최저가 조합`;
+      document.getElementById('gEvDiaAvg').textContent = `💵 ${diaAvg.toLocaleString()}원`;
+      document.getElementById('gEvDiaMaxSub').textContent = `천장 💵 ${diaMax.toLocaleString()}원`;
+
+      const spentPkg = calcPkgCost(gacha.pulls).cost;
+      const spentDia = Math.round(gacha.pulls * p100);
+      document.getElementById('gSimSpent').textContent = `💵 ${spentPkg.toLocaleString()}원`;
+      document.getElementById('gSimSpentSub').textContent = `${gacha.pulls.toLocaleString()}회 (다이아깡 💵 ${spentDia.toLocaleString()}원) · 천장 ${gacha.pity}/${pMax}`;
+      document.getElementById('gPityBar').style.width = `${Math.min(100, (gacha.pity / pMax) * 100).toFixed(1)}%`;
+
+      const btn = document.getElementById('btnPullLeg');
+      btn.textContent = gacha.running ? '⏹ 중지' : '👑 전설까지 뽑기';
+      btn.className = gacha.running ? 'btn btn-pink' : 'btn btn-butter';
+
+      const c = gacha.counts;
+      document.getElementById('gachaCountTxt').textContent = `전설 ${c['전설']} · 영웅 ${c['영웅']} · 희귀 ${c['희귀']} · 고급 ${c['고급']} · 일반 ${c['일반']}`;
+
+      document.getElementById('gachaGrid').innerHTML = gacha.lastBatch.length === 0
+        ? '<div style="grid-column:1/-1; text-align:center; padding:26px 8px; color:var(--inkSecondary); font-size:13px;">소환 버튼을 눌러 뽑기를 시작하세요.</div>'
+        : gacha.lastBatch.map((it, i) => `
+            <div class="gacha-card glow-${it.grade}" onclick="showPetDetail(gacha.lastBatch[${i}])">
+              <div class="pet-sprite-box">${petImgHtml(it, false)}</div>
+              <span class="grade-badge g-${it.grade}">${it.isPity ? '천장 전설' : it.grade}</span>
+              <div style="font-size:12px; font-weight:700; color:var(--inkPrimary);">${it.name}</div>
+            </div>
+          `).join('');
+
+      document.getElementById('pkgPlanText').textContent = `${pMax.toLocaleString()}회 조합: ${pkgMax.parts.join(' + ')}`;
+      document.getElementById('pkgTbody').innerHTML = state.packages.map((pk, idx) => `
+        <tr>
+          <td><strong>${pk.name}</strong></td>
+          <td><input class="inp num" style="width:86px; text-align:right;" type="number" value="${pk.price}" onchange="updPkg(${idx},'price',this.value)" /></td>
+          <td><input class="inp num" style="width:66px; text-align:right;" type="number" value="${pk.tickets}" onchange="updPkg(${idx},'tickets',this.value)" /></td>
+          <td><input class="inp num" style="width:62px; text-align:right;" type="number" value="${pk.limit}" onchange="updPkg(${idx},'limit',this.value)" /></td>
+          <td class="num" style="color:var(--skyDeep);">💵 ${pk.tickets > 0 ? Math.round(pk.price / pk.tickets).toLocaleString() : 0}원</td>
+        </tr>
+      `).join('');
+    }
+    function updPkg(i, k, v) { state.packages[i][k] = Math.max(0, Number(v) || 0); saveState(); renderGacha(); }
+    function resetPackages() { sfxClick(); state.packages = JSON.parse(JSON.stringify(DEFAULT_PACKAGES)); saveState(); renderGacha(); }
+
+    // ==================== TAB 3: 1~12강 설정 ====================
+    function renderConfig() {
+      document.getElementById('cfgJumpPct').value = state.blessedJumpPct;
+      document.getElementById('cfgTbody').innerHTML = state.stages.map((st, i) => `
+        <tr>
+          <td class="num">+${i} → +${i + 1}</td>
+          <td><input id="cS_${i}" class="inp num" style="width:80px; text-align:right;" type="number" min="0" max="100" step="0.1" value="${st.success}" onchange="saveConfig()" /></td>
+          <td>
+            <select id="cF_${i}" class="sel" onchange="saveConfig()">
+              <option value="maintain" ${st.failAction === 'maintain' ? 'selected' : ''}>유지</option>
+              <option value="down" ${st.failAction === 'down' ? 'selected' : ''}>하락</option>
+              <option value="destroy" ${st.failAction === 'destroy' ? 'selected' : ''}>파괴</option>
+            </select>
+          </td>
+          <td><input id="cFee_${i}" class="inp num" style="width:76px; text-align:right;" type="number" min="0" value="${st.fee || 0}" onchange="saveConfig()" /></td>
+        </tr>
+      `).join('');
+    }
+
+    function saveConfig() {
+      state.blessedJumpPct = Math.min(100, Math.max(0, Number(document.getElementById('cfgJumpPct').value) || 33));
+      for (let i = 0; i < 12; i++) {
+        const sEl = document.getElementById('cS_' + i);
+        if (!sEl) continue;
+        state.stages[i] = {
+          success: Math.min(100, Math.max(0, Number(sEl.value) || 0)),
+          failAction: document.getElementById('cF_' + i).value,
+          fee: Math.max(0, Number(document.getElementById('cFee_' + i).value) || 0)
+        };
+      }
+      saveState();
+    }
+
+    function resetConfig() {
+      sfxClick();
+      state.stages = makeStages();
+      state.blessedJumpPct = 33;
+      saveState();
+      renderConfig();
+      showToast('복원 완료', '1~12강 기본 확률로 복원되었습니다.');
+    }
+
+    // ==================== INIT ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderEnhancer();
+      renderGacha();
+    });
+  </script>
+</body>
+</html>
