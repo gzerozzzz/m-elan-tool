@@ -1928,7 +1928,7 @@
                 <div class="panel-sky" style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding:8px 10px; border:1.5px solid var(--inkOutline); border-radius:8px;">
                   <div style="display:flex; align-items:center; gap:7px; flex:1; min-width:200px; flex-wrap:wrap;">
                     <span id="lblSlotPresetBar" style="font-size:12px; font-weight:700; color:var(--inkPrimary); white-space:nowrap;">📂 선택 부위 프리셋</span>
-                    <select id="inpSlotPreset" class="sel" style="flex:1; min-width:150px; cursor:pointer;" onmousedown="event.preventDefault(); this.blur(); openPresetModal(true);" onclick="event.preventDefault(); openPresetModal(true);" onkeydown="if(event.key==='Enter'||event.key===' '||event.key==='ArrowDown'){event.preventDefault();openPresetModal(true);}" onchange="onSelectSlotPresetDropdown(this.value)"></select>
+                    <button type="button" id="inpSlotPreset" class="sel" style="flex:1; min-width:150px; cursor:pointer; text-align:left; display:flex; align-items:center; justify-content:space-between; gap:6px; background:#FFFFFF;" onclick="openPresetModal(true)"><span id="inpSlotPresetLabel" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">장비 프리셋 선택</span><span style="color:var(--inkSecondary); font-size:10px; flex-shrink:0;">▾</span></button>
                   </div>
                   <button class="btn btn-butter" style="padding:5px 10px; font-size:11.5px; white-space:nowrap;" onclick="openPresetModal(true)">🔍 전체 검색</button>
                 </div>
@@ -2463,7 +2463,7 @@
         <span style="letter-spacing:2px; color:var(--inkSecondary);">📎</span>
         <span><strong>모바일 일랜시아 툴</strong> · 2026.12.30 기준 · 강화·마법부여·뽑기·합성</span>
       </div>
-      <span class="footer-pill">엘3 최칠득 ✨</span>
+      <span class="footer-pill">엘3 소망길드 최칠득 ✨</span>
     </footer>
   </div>
 
@@ -6481,23 +6481,15 @@
     function renderSlotPresetDropdown(it) {
       const sel = document.getElementById('inpSlotPreset');
       const lbl = document.getElementById('lblSlotPresetBar');
+      const lblTxt = document.getElementById('inpSlotPresetLabel');
       if (!sel) return;
       const slotMeta = EQUIP_SLOTS.find(x => x.key === state.activeSlot);
       const cat = (it && it.category) || (slotMeta && slotMeta.category) || '무기';
       const list = REAL_ITEMS.filter(x => x.category === cat);
       if (lbl) lbl.textContent = `📂 ${slotMeta ? slotMeta.label : cat} 프리셋 (${list.length}종)`;
-
-      const grades = ['전설', '영웅', '희귀', '고급', '일반'];
-      let optsHtml = `<option value="">-- ${escHtml(cat)} 장비 프리셋 선택 (2026.12.30 기준) --</option>`;
-      for (const g of grades) {
-        const sub = list.filter(x => x.grade === g).sort((a, b) => a.name.localeCompare(b.name, 'ko'));
-        if (sub.length === 0) continue;
-        optsHtml += `<optgroup label="[${g}] ${sub.length}종">` +
-          sub.map(x => `<option value="${escHtml(x.id)}" ${(!it.isEmpty && it.id === x.id) ? 'selected' : ''}>[${x.grade}] ${escHtml(x.name)}</option>`).join('') +
-          `</optgroup>`;
-      }
-      sel.innerHTML = optsHtml;
-      sel.value = (!it.isEmpty && list.some(x => x.id === it.id)) ? it.id : '';
+      const text = it.isEmpty ? `${cat} 장비 프리셋 선택` : `[${it.grade}] ${it.name}`;
+      if (lblTxt) lblTxt.textContent = text;
+      else sel.textContent = text;
     }
 
     function onSelectSlotPresetDropdown(id) {
